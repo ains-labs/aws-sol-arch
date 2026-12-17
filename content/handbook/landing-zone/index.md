@@ -1,6 +1,7 @@
 ---
 title: "계정을 만들었다. 운영을 시작해도 될까?"
 weight: 1
+topics: [landing-zone]
 description: "계정 발급과 인계를 구분하고, 세 클라우드에서 같은 기준을 검증한다."
 ---
 

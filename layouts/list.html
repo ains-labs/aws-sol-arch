@@ -1,2 +1,1 @@
-{{ define "main" }}<p class="kicker">{{ site.Title }}</p><h1>{{ .Title }}</h1>{{ .Content }}
-{{ with site.GetPage "/handbook" }}{{ if $.IsHome }}<p><a class="start" href="{{ .RelPermalink }}">학습 방법과 주제별 목차 보기</a></p>{{ end }}<h2>사례 순서로 읽기</h2><ol class="chapters">{{ range .RegularPages.ByWeight }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a><p>{{ .Description }}</p></li>{{ end }}</ol>{{ end }}{{ end }}
+{{ define "main" }}<section class="list-page wrap"><p class="eyebrow">APPLICATION NOTES</p><h1>{{ .Title }}</h1>{{ with .Description }}<p>{{ . }}</p>{{ end }}<div class="article-content">{{ .Content }}</div>{{ partial "search-form.html" . }}{{ partial "entries.html" . }}</section>{{ end }}

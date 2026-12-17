@@ -1,0 +1,3 @@
+<div class="entry-list">{{ range .Pages.ByWeight }}
+<article class="entry{{ if eq .Kind "term" }} category-entry{{ end }}"><div class="entry-meta"><span class="mono">{{ printf "%02d" .Weight }}</span></div><div class="entry-body"><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3><p>{{ .Description }}</p>{{ if eq .Kind "term" }}<p class="small-note">{{ len .Pages }}개 문서</p>{{ end }}</div><a class="entry-arrow" href="{{ .RelPermalink }}" aria-label="{{ .Title }} 열기">↗</a></article>
+{{ end }}</div>

@@ -1,15 +1,13 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>계정을 만들었다. 운영을 시작해도 될까? | 클라우드 보안 아키텍트 핸드북</title><link rel="stylesheet" href="/aws-sol-arch/site.css"></head>
-<body><a class="skip" href="#main">본문 바로가기</a><header><a class="brand" href="/aws-sol-arch/">aws-sol-arch</a><nav aria-label="주 메뉴"><a href="/aws-sol-arch/handbook/">주제별 목차</a> · <a href="https://github.com/ains-labs/aws-sol-arch">GitHub</a></nav></header>
-<main id="main"><article><p class="kicker"><a href="/aws-sol-arch/handbook/">핸드북</a> / 1장</p><h1>계정을 만들었다. 운영을 시작해도 될까?</h1><p class="lead">계정 발급과 인계를 구분하고, 세 클라우드에서 같은 기준을 검증한다.</p><details class="toc"><summary>이 장의 목차</summary><nav id="TableOfContents">
-  <ul>
-    <li><a href="#경계부터-그리기">경계부터 그리기</a></li>
-    <li><a href="#통제가-막는-것과-못-막는-것">통제가 막는 것과 못 막는 것</a></li>
-    <li><a href="#인계-기준과-수명주기-런북">인계 기준과 수명주기 런북</a></li>
-    <li><a href="#판단-연습">판단 연습</a></li>
-    <li><a href="#sources">Sources</a></li>
-  </ul>
-</nav></details><p>가상의 제조사 품질팀은 불량률 리포트를 매일 만든다. 개발자가 운영 데이터를 직접 볼 필요는 없다. 계정 수를 정하기 전에 묻자. <strong>개발자의 실수가 닿아서는 안 되는 데이터와 증거는 무엇인가?</strong> 이 사례에서는 개발·운영 워크로드를 분리하고, 운영팀도 지울 수 없는 별도 로그 보관 경계를 둔다.</p>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>계정을 만들었다. 운영을 시작해도 될까? | 클라우드 보안 아키텍트 핸드북</title><link rel="stylesheet" href="/aws-sol-arch/site.css"><link rel="stylesheet" href="/aws-sol-arch/portal.css"></head>
+<body><a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="site-header wrap"><a class="brand" href="/aws-sol-arch/" aria-label="aws-sol-arch 홈"><span class="brand-mark" aria-hidden="true">A/</span><span>aws-sol-arch<span class="brand-sub">DOCUMENTATION PORTAL</span></span></a>
+<nav aria-label="주 메뉴"><a href="/aws-sol-arch/#categories">카테고리</a><a href="/aws-sol-arch/search/">전체 검색</a><a href="/aws-sol-arch/about/">포털 안내</a></nav>
+<nav class="category-nav" aria-label="문서 카테고리"><a href="/aws-sol-arch/topics/landing-zone/">랜딩 존 거버넌스</a><a href="/aws-sol-arch/topics/review/">보안 아키텍처 리뷰</a><a href="/aws-sol-arch/topics/posture/">취약점·컴플라이언스</a><a href="/aws-sol-arch/topics/ccoe/">CCoE 리더십</a></nav></header>
+<main id="main"><div class="article-shell wrap"><article>
+<a class="back-link" href="/aws-sol-arch/topics/landing-zone/">← 랜딩 존 거버넌스 문서 목록</a>
+<header class="article-header"><p class="eyebrow">AWS SOLUTION ARCHITECTURE</p><h1>계정을 만들었다. 운영을 시작해도 될까?</h1><p class="article-description">계정 발급과 인계를 구분하고, 세 클라우드에서 같은 기준을 검증한다.</p><p class="small-note"><span class="state">사례 1장</span></p></header>
+<div class="article-content"><p>가상의 제조사 품질팀은 불량률 리포트를 매일 만든다. 개발자가 운영 데이터를 직접 볼 필요는 없다. 계정 수를 정하기 전에 묻자. <strong>개발자의 실수가 닿아서는 안 되는 데이터와 증거는 무엇인가?</strong> 이 사례에서는 개발·운영 워크로드를 분리하고, 운영팀도 지울 수 없는 별도 로그 보관 경계를 둔다.</p>
 <h2 id="경계부터-그리기">경계부터 그리기</h2>
 <p>AWS Organizations는 계정을 관리하고, OU(조직 단위)는 비슷한 제한을 받을 계정을 묶는다. Control Tower는 이 구조 위에 랜딩 존과 통제를 구성하며, Account Factory는 표준 절차로 계정을 공급한다.[1][19] 조직도에 따라 공장별 OU를 만들면 조직 개편이 곧 정책 변경이 된다. 이 사례는 <strong>정책이 다른 이유</strong>에 맞춰 운영·비운영 OU를 나눈다. 관리 계정은 조직 관리만, 보안 도구 계정은 발견 집계, 로그 보관 계정은 증거 보존, 워크로드 계정은 애플리케이션 실행을 맡긴다.</p>
 <table>
@@ -91,7 +89,7 @@
 </ol>
 <h2 id="판단-연습">판단 연습</h2>
 <p>운영 OU에 편입됐고 태그도 정확하다. 그런데 중앙 보관처에는 시험 이벤트가 없다. <strong>인계할 것인가?</strong> 결정과 확신도(낮음·중간·높음)를 적고, 결정을 뒤집을 증거 하나를 적는다.</p>
-<details class="answer"><summary>내 판단을 적은 뒤 해설 보기</summary><div>보류한다. OU 소속과 태그는 정책의 적용 대상이라는 단서이지, 전달 경로의 작동 증거가 아니다. 발생 시각·대상 계정·이벤트 식별자를 보관처 기록과 대조한다. GCP에서 로그 싱크가 생성됐지만 대상에서 이벤트가 보이지 않을 때도 판단은 같다. 처음에 승인했다면 <strong>설정 상태와 관찰 결과</strong>를 혼동한 것이다.</div></details>
+<details class="answer callout"><summary>내 판단을 적은 뒤 해설 보기</summary><div>보류한다. OU 소속과 태그는 정책의 적용 대상이라는 단서이지, 전달 경로의 작동 증거가 아니다. 발생 시각·대상 계정·이벤트 식별자를 보관처 기록과 대조한다. GCP에서 로그 싱크가 생성됐지만 대상에서 이벤트가 보이지 않을 때도 판단은 같다. 처음에 승인했다면 <strong>설정 상태와 관찰 결과</strong>를 혼동한 것이다.</div></details>
 
 <h2 id="sources">Sources</h2>
 <p>[1] <a href="https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html">https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html</a> — What Is AWS Control Tower? - AWS Control Tower
@@ -104,5 +102,15 @@
 [18] <a href="https://docs.aws.amazon.com/controltower/latest/userguide/drift.html">https://docs.aws.amazon.com/controltower/latest/userguide/drift.html</a> — Detect and resolve drift in AWS Control Tower - AWS Control Tower
 [19] <a href="https://docs.aws.amazon.com/controltower/latest/userguide/account-factory.html">https://docs.aws.amazon.com/controltower/latest/userguide/account-factory.html</a> — Provision and manage accounts with Account Factory - AWS Control Tower
 [20] <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html">https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html</a> — Tag policies - AWS Organizations</p>
-</article>
-<nav class="paging" aria-label="장 이동"><a href="/aws-sol-arch/handbook/review/">다음 장 · 협력사 연동을 열기 전에 누가 무엇을 승인할까?</a></nav></main><footer>공개 학습용 가상 사례입니다. 현대·메가존의 정책이나 운영 실적이 아닙니다.</footer></body></html>
+</div>
+<nav class="pager-nav" aria-label="장 이동"><a href="/aws-sol-arch/handbook/review/">다음 장 · 협력사 연동을 열기 전에 누가 무엇을 승인할까? →</a><a href="/aws-sol-arch/handbook/">전체 목차</a></nav></article>
+<aside class="article-sidebar"><details open><summary>이 글의 순서</summary><nav id="TableOfContents">
+  <ul>
+    <li><a href="#경계부터-그리기">경계부터 그리기</a></li>
+    <li><a href="#통제가-막는-것과-못-막는-것">통제가 막는 것과 못 막는 것</a></li>
+    <li><a href="#인계-기준과-수명주기-런북">인계 기준과 수명주기 런북</a></li>
+    <li><a href="#판단-연습">판단 연습</a></li>
+    <li><a href="#sources">Sources</a></li>
+  </ul>
+</nav></details></aside></div></main>
+<footer class="site-footer wrap"><p>가상 사례이며 현대·메가존의 정책이나 운영 실적이 아닙니다.</p><p class="mono">HUGO / STATIC SITE · <a href="https://github.com/ains-labs/aws-sol-arch">문서 원본</a></p></footer></body></html>

@@ -1,0 +1,25 @@
+/* Shared portal extension; source paper/ink CSS remains byte-identical. */
+.site-header { flex-wrap: wrap; }
+.site-header .category-nav { display:flex; flex-wrap:wrap; gap:8px 18px; width:100%; border-top:1px solid var(--line); padding-top:8px; }
+.category-nav a[aria-current="page"] { color:var(--accent); font-weight:700; text-decoration:underline; }
+.article-shell > article { min-width:0; }
+.category-entry { grid-template-columns:100px minmax(0,1fr) 44px; }
+.category-select { display:block; margin:10px 0; }
+.category-select select { max-width:100%; min-height:44px; padding:7px 12px; border:1px solid var(--line); background:var(--paper); color:var(--ink); font:inherit; }
+.category-select select:focus-visible,.copy-btn:focus-visible { outline:3px solid var(--warm); outline-offset:3px; }
+.result-category { font-size:.78rem; font-weight:700; color:var(--accent); }
+.prompt { margin:24px 0; border:1px solid var(--line); background:var(--surface); }
+.prompt-header,.prompt-actions { padding:12px 16px; }
+.prompt-title { margin-left:12px; font-weight:650; }
+.prompt-body { white-space:pre-wrap; overflow-wrap:anywhere; user-select:text; margin:0; padding:16px; background:var(--paper); }
+.copy-btn { min-height:44px; padding:8px 18px; border:1px solid var(--ink); background:var(--ink); color:var(--paper); cursor:pointer; }
+.copy-status { margin-left:12px; }
+.callout,.skill-download { border:1px solid var(--line); padding:18px; margin:24px 0; background:var(--surface); }
+.callout-title { font-weight:700; }
+.download-actions { display:flex; flex-wrap:wrap; gap:16px; }
+.download-actions a { display:inline-flex; min-height:44px; align-items:center; }
+.reader-filter { display:flex; flex-wrap:wrap; gap:8px; margin:18px 0; }
+.reader-filter a { padding:6px 14px; min-height:44px; border:1px solid var(--line); text-decoration:none; }
+.reader-filter a[aria-current="page"] { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+@media(max-width:650px){.category-entry{grid-template-columns:70px minmax(0,1fr) 36px}.category-entry .mono{font-size:10px}.site-header .category-nav{gap:5px 13px}.category-nav a{font-size:.72rem}}
+@media print{.category-nav,.copy-btn{display:none}}

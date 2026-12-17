@@ -19,4 +19,16 @@ for slug in chapters:
     svg = ET.parse(site / path / 'sequence.svg').getroot()
     assert svg.tag.endswith('}svg') and 'error' not in svg.get('aria-roledescription', ''), slug
     assert len(svg.findall('.//{*}text')) >= 5, slug
-print(f'Portal → handbook → {len(chapters)} chapters, answers and diagrams: OK')
+home = (site / 'index.html').read_text()
+for cls in ('category-nav', 'hero wrap', 'stack-map', 'journal wrap', 'entry-body', 'entry-arrow'):
+    assert f'class="{cls}"' in home, f'missing portal element: {cls}'
+search = (site / 'search/index.html').read_text()
+for slug in chapters:
+    topic = f'topics/{slug}/'
+    assert f'/aws-sol-arch/{topic}' in home, slug
+    chapter = f'/aws-sol-arch/handbook/{slug}/'
+    assert chapter in (site / topic / 'index.html').read_text() and chapter in search, slug
+    page = (site / 'handbook' / slug / 'index.html').read_text()
+    assert 'class="article-sidebar"' in page and 'id="TableOfContents"' in page, slug
+assert 'name="q"' in home and 'name="category"' in home
+print(f'Portal → categories/search → {len(chapters)} chapters, sidebars, answers and diagrams: OK')
