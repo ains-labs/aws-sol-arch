@@ -98,6 +98,89 @@
 	</tbody>
 </table>
 <p>표에서 비교한 것은 새 환경을 발급하고 운영하는 단위입니다. AWS 계정과 GCP 프로젝트, Azure 구독에서 신원·과금·정책 상속이 모두 같은 방식으로 작동하는 것은 아닙니다. GCP에서는 폴더의 제약이 프로젝트에 어떻게 적용되는지, Azure에서는 어느 관리 그룹이나 구독에 정책을 할당했는지 확인합니다.[15][16][4][17]</p>
+<h2 id="log-archive-checks">중앙 로그 보관 계정: 삭제·변조 방지 설정과 점검</h2>
+<p><strong>합격 기준은 세 가지입니다.</strong> CloudTrail은 계속 기록할 수 있고, 개발팀과 운영팀은 로그를 지우거나 같은 이름으로 새 내용을 쓸 수 없으며, 감사 담당자는 보존한 <strong>같은 버전</strong>을 다시 열 수 있어야 합니다. 아래는 AWS 조직 추적과 Log Archive 멤버 계정을 쓰는 경우입니다.</p>
+<p><strong>시험 준비:</strong> 운영과 분리한 계정·추적·전용 S3 버킷·KMS 키에 같은 정책 구조를 적용합니다. 시험 추적에는 합성 작업만 기록합니다. 조직이 관리하는 기존 버킷 정책 전체를 바꾸거나, 운영 로그 삭제·운영 추적 중지·운영 키 비활성화로 시험하지 않습니다.</p>
+<h3 id="1-iam과-sso-두-팀이-보관-계정의-관리자가-되지-못하게-한다">1. IAM과 SSO: 두 팀이 보관 계정의 관리자가 되지 못하게 한다</h3>
+<ul>
+<li><strong>설정:</strong> IAM Identity Center의 <strong>AWS 계정 → Log Archive → 할당된 사용자 및 그룹</strong>에서 개발·운영 그룹에 관리 권한 세트를 할당하지 않습니다. 열람이 필요하면 승인된 로그 경로만 읽는 별도 역할을 둡니다. 특정 버전의 열람에는 <code>s3:GetObjectVersion</code>을, SSE-KMS를 쓰면 해당 키의 복호화 권한도 따로 줍니다. 읽기 역할에는 쓰기·삭제·정책 변경 권한을 주지 않습니다.[23][31][51]</li>
+<li><strong>점검:</strong> 두 팀의 실제 시험 세션에서 각각 <code>aws sts get-caller-identity</code>로 계정과 역할 ARN을 기록합니다. 양쪽의 역할 전환 권한과 보관 계정 관리 역할의 신뢰 정책도 대조합니다. 격리된 시험에서 두 팀 모두 보관 계정 관리 역할로 <code>AssumeRole</code>이 거부되어야 합니다. 직접 접근이 거부돼도 보관 계정 관리 역할을 맡을 수 있으면 격리에 실패한 것입니다.[23][33]</li>
+</ul>
+<h3 id="2-s3-object-lock-버킷-설정이-아니라-파일-버전을-잠근다">2. S3 Object Lock: 버킷 설정이 아니라 파일 버전을 잠근다</h3>
+<ul>
+<li><strong>설정:</strong> S3의 <strong>버킷 → 속성</strong>에서 버전 관리를 켜고 Object Lock의 **기본 보존 → Compliance(규정 준수)**와 승인된 고정 기간을 지정합니다. 기존 버킷도 지원하지만, 기본값은 새로 쓰는 버전에 적용됩니다. 기존 로그는 버전별 보존 상태를 조사하고, 필요한 버전에 별도로 보존을 적용합니다.[25][45][46]</li>
+<li><strong>점검:</strong> <code>s3:GetObjectRetention</code> 등 조회 권한이 있는 감사 역할로 아래 세 값을 읽습니다. 버전 관리는 <code>Enabled</code>, 버킷 기본 모드는 <code>COMPLIANCE</code>여야 합니다. 새로 도착한 시험 로그 <strong>버전 자체</strong>에서도 <code>Mode=COMPLIANCE</code>이고 <code>RetainUntilDate</code>가 승인 기간과 맞아야 합니다. 버킷 화면만 맞고 버전에 보존 기한이 없으면 통과가 아닙니다.[25][45]</li>
+</ul>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#75715e"># 조회 전용. B, K, V는 시험 버킷 이름, 전달된 로그의 객체 키, 그 버전 ID입니다.</span>
+</span></span><span style="display:flex;"><span>aws s3api get-bucket-versioning --bucket <span style="color:#e6db74">&#34;</span>$B<span style="color:#e6db74">&#34;</span> --query Status
+</span></span><span style="display:flex;"><span>aws s3api get-object-lock-configuration --bucket <span style="color:#e6db74">&#34;</span>$B<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>aws s3api get-object-retention --bucket <span style="color:#e6db74">&#34;</span>$B<span style="color:#e6db74">&#34;</span> --key <span style="color:#e6db74">&#34;</span>$K<span style="color:#e6db74">&#34;</span> --version-id <span style="color:#e6db74">&#34;</span>$V<span style="color:#e6db74">&#34;</span>
+</span></span></code></pre></div><p><strong>보존 기간은 먼저 시험 버킷에서 짧게 검증하세요.</strong> 버킷에서 Object Lock을 켜면 끄거나 버전 관리를 중단할 수 없습니다. 이미 Compliance로 보호한 버전은 루트 사용자도 기한 전에 영구 삭제하거나 기간을 줄일 수 없습니다. 기본값을 나중에 바꿔도 그 버전의 기한은 짧아지지 않습니다. 운영 기간을 잘못 길게 정하면 그동안 보관 비용도 계속 듭니다.[25][45]</p>
+<h3 id="3-버킷-정책-수집기는-쓰고-사람은-원본을-바꾸지-못하게-한다">3. 버킷 정책: 수집기는 쓰고, 사람은 원본을 바꾸지 못하게 한다</h3>
+<p><strong>먼저 정상 전달을 허용합니다.</strong> <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/create-s3-bucket-policy-for-cloudtrail.html">AWS의 조직 추적용 버킷 정책 예시</a>에서 <code>cloudtrail.amazonaws.com</code>에 버킷의 <code>s3:GetBucketAcl</code>과 지정 경로의 <code>s3:PutObject</code>를 허용합니다. <code>aws:SourceArn</code>은 <strong>보관 계정이 아니라 조직 관리 계정 소유의 추적 ARN</strong>과 일치시킵니다. 쓰기에는 실제 접두사 아래 <code>AWSLogs/o-조직ID/*</code> 등 공식 예시의 경로와 <code>s3:x-amz-acl = bucket-owner-full-control</code> 조건을 유지합니다.[24]</p>
+<p><strong>그다음 명시적 거부를 추가합니다.</strong> 아래는 <strong>CloudTrail 전용 시험 버킷</strong>에서 쓰는 세 개의 <code>Statement</code> 예입니다. 앞의 전달용 <code>Allow</code>를 대체하는 정책이 아닙니다. 예시 버킷과 역할 ARN을 바꾸고, 두 예외 역할을 개발·운영팀이 맡거나 변경할 수 없는지 먼저 확인합니다. 예외는 거부 대상에서 빼는 것이지 권한을 주는 것이 아닙니다.[23][50]</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>[
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;Sid&#34;</span>: <span style="color:#e6db74">&#34;OnlyCloudTrailMayWriteObjects&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;Effect&#34;</span>: <span style="color:#e6db74">&#34;Deny&#34;</span>, <span style="color:#f92672">&#34;Principal&#34;</span>: <span style="color:#e6db74">&#34;*&#34;</span>, <span style="color:#f92672">&#34;Action&#34;</span>: <span style="color:#e6db74">&#34;s3:PutObject&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;Resource&#34;</span>: <span style="color:#e6db74">&#34;arn:aws:s3:::example-log-archive/*&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;Condition&#34;</span>: {<span style="color:#f92672">&#34;StringNotEqualsIfExists&#34;</span>: {<span style="color:#f92672">&#34;aws:PrincipalServiceName&#34;</span>: <span style="color:#e6db74">&#34;cloudtrail.amazonaws.com&#34;</span>}}
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;Sid&#34;</span>: <span style="color:#e6db74">&#34;ProtectArchivedVersions&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;Effect&#34;</span>: <span style="color:#e6db74">&#34;Deny&#34;</span>, <span style="color:#f92672">&#34;Principal&#34;</span>: <span style="color:#e6db74">&#34;*&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;Action&#34;</span>: [<span style="color:#e6db74">&#34;s3:DeleteObject&#34;</span>, <span style="color:#e6db74">&#34;s3:DeleteObjectVersion&#34;</span>, <span style="color:#e6db74">&#34;s3:PutObjectRetention&#34;</span>, <span style="color:#e6db74">&#34;s3:PutObjectLegalHold&#34;</span>, <span style="color:#e6db74">&#34;s3:PutObjectAcl&#34;</span>],
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;Resource&#34;</span>: <span style="color:#e6db74">&#34;arn:aws:s3:::example-log-archive/*&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;Condition&#34;</span>: {<span style="color:#f92672">&#34;ArnNotEquals&#34;</span>: {<span style="color:#f92672">&#34;aws:PrincipalArn&#34;</span>: <span style="color:#e6db74">&#34;arn:aws:iam::111122223333:role/RecordsCustodian&#34;</span>}}
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  {
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;Sid&#34;</span>: <span style="color:#e6db74">&#34;ProtectArchiveSettings&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;Effect&#34;</span>: <span style="color:#e6db74">&#34;Deny&#34;</span>, <span style="color:#f92672">&#34;Principal&#34;</span>: <span style="color:#e6db74">&#34;*&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;Action&#34;</span>: [<span style="color:#e6db74">&#34;s3:DeleteBucket&#34;</span>, <span style="color:#e6db74">&#34;s3:PutBucketPolicy&#34;</span>, <span style="color:#e6db74">&#34;s3:DeleteBucketPolicy&#34;</span>, <span style="color:#e6db74">&#34;s3:PutBucketVersioning&#34;</span>, <span style="color:#e6db74">&#34;s3:PutBucketObjectLockConfiguration&#34;</span>, <span style="color:#e6db74">&#34;s3:PutLifecycleConfiguration&#34;</span>],
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;Resource&#34;</span>: <span style="color:#e6db74">&#34;arn:aws:s3:::example-log-archive&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;Condition&#34;</span>: {<span style="color:#f92672">&#34;ArnNotEquals&#34;</span>: {<span style="color:#f92672">&#34;aws:PrincipalArn&#34;</span>: <span style="color:#e6db74">&#34;arn:aws:iam::111122223333:role/ArchiveChangeAdmin&#34;</span>}}
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>]
+</span></span></code></pre></div><ul>
+<li><strong>어디까지 적용하나:</strong> 첫 거부문은 버킷 전체에서 사람의 쓰기를 막습니다. Firehose나 AWS Config가 같은 버킷에 쓰는 환경에 그대로 붙이면 정상 전달까지 끊길 수 있습니다. 전용 버킷을 쓰거나 수집기별 경로와 쓰기 주체를 분리해 시험합니다.[24][37][50]</li>
+<li><strong>점검:</strong> 양 팀의 시험 역할로 같은 키에 새 버전 쓰기와 삭제가 거부되는지 봅니다. 설정 변경은 보관 계정 안의 <strong>예외가 아닌 시험 관리자</strong>로 시험 버킷에 현재와 동일한 정책을 다시 저장하려 해도 거부되는지 봅니다. 외부 계정의 <code>PutBucketPolicy</code>는 소유 계정 제약만으로도 <code>405 Method Not Allowed</code>가 날 수 있으므로 그 응답을 명시적 거부의 증거로 세지 않습니다. 버킷 소유 계정 루트의 정책 변경도 버킷 정책만으로 막을 수 없으므로 다음 단계가 필요합니다.[47]</li>
+</ul>
+<h3 id="4-scp-버킷-소유자와-추적-관리자를-다른-위치에서-제한한다">4. SCP: 버킷 소유자와 추적 관리자를 다른 위치에서 제한한다</h3>
+<ul>
+<li><strong>보관 버킷:</strong> Organizations에서 <strong>Log Archive 멤버 계정 또는 그 OU</strong>에 SCP를 연결합니다. 보호할 버킷 ARN을 대상으로 <code>s3:PutBucketPolicy</code>, <code>s3:DeleteBucketPolicy</code>, <code>s3:PutBucketVersioning</code>, <code>s3:PutBucketObjectLockConfiguration</code>, <code>s3:DeleteBucket</code> 등 설정 변경을 승인된 변경 역할 외에는 명시적으로 거부합니다. 예외 역할의 신뢰 정책과 변경 권한도 두 팀에서 분리합니다.[2][47]</li>
+<li><strong>수집기:</strong> <code>cloudtrail:StopLogging</code>, <code>cloudtrail:DeleteTrail</code>, <code>cloudtrail:UpdateTrail</code>, <code>cloudtrail:PutEventSelectors</code>는 <strong>추적을 관리할 수 있는 주체</strong> 쪽에서 제한합니다. 보관 OU의 SCP 하나로 다른 계정의 추적 관리자까지 막을 수는 없습니다. 위임 관리자 멤버 계정에는 해당 계정의 SCP를, SCP가 적용되지 않는 조직 관리 계정에는 좁은 IAM 권한·별도 변경 승인·변경 알림을 씁니다. AWS Config도 쓴다면 레코더가 있는 멤버 계정에서 중지·삭제 권한을 따로 제한합니다. 서비스 연결 역할은 SCP 적용 대상이 아닙니다.[2][26]</li>
+<li><strong>점검:</strong> 일반 멤버는 원래 조직 추적을 중지할 수 없습니다. 따라서 Log Archive 관리자의 거부 한 건만으로 SCP 효과라고 결론짓지 않습니다. <strong>시험 OU에서 자기 시험 추적을 관리할 권한이 있는 관리자</strong>를 사용하고, 시험 추적 ARN에도 같은 SCP가 적용되는지 확인합니다. 중지 요청 거부 사유·적용 정책·호출 ARN을 대조한 뒤, 다음 시험 이벤트도 도착하는지 봅니다.[2][26]</li>
+</ul>
+<h3 id="5-kms-로그를-남기는-권한과-읽지-못하게-할-권한을-분리한다">5. KMS: 로그를 남기는 권한과 읽지 못하게 할 권한을 분리한다</h3>
+<ul>
+<li><strong>설정:</strong> 고객 관리형 키를 쓰면 CloudTrail의 <code>kms:GenerateDataKey*</code> 허용문을 추적 ARN과 대상 계정의 암호화 컨텍스트로 제한합니다. 키 정보를 조회하는 <code>kms:DescribeKey</code>는 공식 키 정책의 별도 허용문을 사용합니다. 감사 역할에는 해당 키의 <code>kms:Decrypt</code>를 허용합니다. <code>kms:DisableKey</code>, <code>kms:ScheduleKeyDeletion</code>, <code>kms:PutKeyPolicy</code>는 일상 운영 권한에서 빼고 별도 키 관리자와 승인 절차로 관리합니다.[48][49]</li>
+<li><strong>점검:</strong> 키 정책만 보지 말고 IAM 정책으로 위임한 권한과 실제로 맡을 수 있는 역할까지 확인합니다. <code>aws kms describe-key --key-id &quot;$KEY_ARN&quot;</code>으로 상태가 <code>Enabled</code>인지 보고, 감사 역할로 <strong>그 키로 암호화된 같은 S3 버전</strong>을 내려받아 로그 내용을 읽습니다. 운영 키를 꺼 보거나 삭제 예약을 걸어 시험하지 않습니다. 키가 삭제되면 Object Lock이 파일을 남겼어도 내용을 복구할 수 없습니다.[31][48][49]</li>
+</ul>
+<h3 id="6-인수-시험-두-계정의-이벤트-도착과-양-팀의-변경-거부를-함께-본다">6. 인수 시험: 두 계정의 이벤트 도착과 양 팀의 변경 거부를 함께 본다</h3>
+<table>
+	<thead>
+			<tr>
+					<th>누가 무엇을 하나?</th>
+					<th>통과로 인정할 기록</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>개발·운영 시험 담당자가 각 계정의 시험 EC2 리소스에 서로 다른 태그를 붙입니다. 추적의 쓰기 관리 이벤트 범위에 포함된 작업을 고릅니다.</td>
+					<td>보관 담당자가 중앙 S3의 로그 파일에서 <strong>두 계정 각각</strong>의 <code>CreateTags</code>, 계정·호출 역할·대상·시각을 대조하고 <code>eventID</code>, 객체 키, <code>VersionId</code>를 기록합니다. S3 <code>PutObject</code>를 시험 이벤트로 쓰려면 해당 시험 버킷의 <strong>쓰기 데이터 이벤트</strong>를 먼저 켭니다.[26][27][29]</td>
+			</tr>
+			<tr>
+					<td>두 팀의 시험 역할이 같은 <strong>격리된 합성 로그 파일</strong>에 각각 쓰기, 버전 미지정 삭제, 특정 버전 영구 삭제를 요청합니다.</td>
+					<td>세 요청 모두 각 역할에서 <code>AccessDenied</code>여야 합니다. 버전 미지정 삭제가 성공해 삭제 마커가 생겼다면 원본이 잠겨 있어도 ‘두 팀의 삭제 차단’은 실패입니다. 잘못된 버전 ID, 파일 없음, KMS 오류, 시간 초과도 S3 정책 거부로 세지 않습니다.[25][45]</td>
+			</tr>
+			<tr>
+					<td>감사 역할이 처음 적은 <code>VersionId</code>로 원본을 다시 읽고 후속 시험 이벤트를 조회합니다.</td>
+					<td>원본 두 건의 <code>eventID</code>가 그대로이고 새 이벤트도 도착해야 합니다. 별도로 CloudTrail <strong>로그 파일 무결성 검증</strong>을 켰다면 다이제스트 도착 후 <code>aws cloudtrail validate-logs</code>로 리전·기간·추적 ARN·멤버 계정 ID를 지정해 검증합니다. 이는 전달 후 변조를 <strong>탐지</strong>하는 검사이지 삭제를 막는 설정이 아닙니다.[52][53]</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>거부 원인을 구분하려면:</strong> 잠긴 버전의 삭제 거부만으로 IAM과 Object Lock 중 어디서 막았는지는 알 수 없습니다. 보존 자체를 확인하려면 격리 환경에서 버전 삭제 권한을 따로 받은 보존 담당자가 같은 조건의 합성 버전 둘을 비교합니다. 보존 기한이 지났고 법적 보존(legal hold)이 없는 버전은 삭제할 수 있고, 기한이 남은 Compliance 버전은 삭제할 수 없어야 합니다. 개발·운영 역할에는 이 시험을 위해 권한을 추가하지 않습니다.[25][45]</p>
+<p><strong>인계 기록:</strong> 시험 시각(UTC), 호출 계정·역할 ARN, 요청 종류·대상 버전, 기대값·관측값, AWS 요청 ID 또는 이벤트 ID, 재확인 담당자를 남깁니다. <strong>중앙 도착·양 팀의 변경 거부·원본 재열람 중 하나라도 빠지면 인계를 보류합니다.</strong></p>
 <h2 id="통제가-막는-것과-못-막는-것">통제가 막는 것과 못 막는 것</h2>
 <table>
 	<thead>
@@ -183,12 +266,22 @@
 [31] <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html">https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html</a> — Using server-side encryption with AWS KMS keys (SSE-KMS) - Amazon Simple Storage Service
 [32] <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.RDSSecurityGroups.html">https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.RDSSecurityGroups.html</a> — Controlling access with security groups - Amazon Relational Database Service
 [33] <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_permissions-to-switch.html">https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_permissions-to-switch.html</a> — Grant a user permissions to switch roles - AWS Identity and Access Management
-[37] <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CrossAccountSubscriptions-Firehose-Account.html">https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CrossAccountSubscriptions-Firehose-Account.html</a> — Cross-account cross-Region account-level subscriptions using Firehose - Amazon CloudWatch Logs</p>
+[37] <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CrossAccountSubscriptions-Firehose-Account.html">https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CrossAccountSubscriptions-Firehose-Account.html</a> — Cross-account cross-Region account-level subscriptions using Firehose - Amazon CloudWatch Logs
+[45] <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-managing.html">https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-managing.html</a> — Object Lock considerations - Amazon Simple Storage Service
+[46] <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-configure.html">https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-configure.html</a> — Configuring S3 Object Lock - Amazon Simple Storage Service
+[47] <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketPolicy.html">https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketPolicy.html</a> — PutBucketPolicy - Amazon S3
+[48] <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/create-kms-key-policy-for-cloudtrail.html">https://docs.aws.amazon.com/awscloudtrail/latest/userguide/create-kms-key-policy-for-cloudtrail.html</a> — Configure AWS KMS key policies for CloudTrail - AWS CloudTrail
+[49] <a href="https://docs.aws.amazon.com/kms/latest/developerguide/deleting-keys.html">https://docs.aws.amazon.com/kms/latest/developerguide/deleting-keys.html</a> — Delete an AWS KMS key - AWS Key Management Service
+[50] <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_notprincipal.html">https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_notprincipal.html</a> — AWS JSON policy elements: NotPrincipal - AWS Identity and Access Management
+[51] <a href="https://docs.aws.amazon.com/singlesignon/latest/userguide/permissionsetsconcept.html">https://docs.aws.amazon.com/singlesignon/latest/userguide/permissionsetsconcept.html</a> — Manage AWS accounts with permission sets - AWS IAM Identity Center
+[52] <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-intro.html">https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-intro.html</a> — Validating CloudTrail log file integrity - AWS CloudTrail
+[53] <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-cli.html">https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-cli.html</a> — Validating CloudTrail log file integrity with the AWS CLI - AWS CloudTrail</p>
 </div>
 <nav class="pager-nav" aria-label="장 이동"><a href="/aws-sol-arch/handbook/review/">다음 장 · 협력사 연동을 열기 전에 누가 무엇을 승인할까? →</a><a href="/aws-sol-arch/handbook/">전체 목차</a></nav></article>
 <aside class="article-sidebar"><details open><summary>이 글의 순서</summary><nav id="TableOfContents">
   <ul>
     <li><a href="#경계부터-그리기">경계부터 그리기</a></li>
+    <li><a href="#log-archive-checks">중앙 로그 보관 계정: 삭제·변조 방지 설정과 점검</a></li>
     <li><a href="#통제가-막는-것과-못-막는-것">통제가 막는 것과 못 막는 것</a></li>
     <li><a href="#인계-기준과-수명주기-런북">인계 기준과 수명주기 런북</a></li>
     <li><a href="#판단-연습">판단 연습</a></li>
