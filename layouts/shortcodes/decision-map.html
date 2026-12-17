@@ -1,0 +1,15 @@
+{{ $topics := (site.GetPage "/topics").Pages.ByWeight }}
+{{ if eq .Page.Kind "term" }}{{ $topics = slice .Page }}{{ end }}
+{{ range $topics }}
+{{ $basic := site.GetPage (printf "/handbook/%s" .Data.Term) }}
+{{ if ne $.Page.Kind "term" }}<h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>{{ end }}
+  <p>기본편: <a href="{{ $basic.RelPermalink }}">{{ $basic.Title }}</a></p>
+{{ range (where .Pages "Params.decision" "ne" nil).GroupByParam "decision" }}
+    <section class="decision-group" id="{{ lower (index (split .Key " · ") 0) }}">
+      <h3>{{ .Key }}</h3>
+{{ if eq $.Page.Kind "term" }}{{ partial "entries.html" . }}{{ else }}
+<ul>{{ range .Pages.ByWeight }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>
+{{ end }}
+    </section>
+{{ end }}
+{{ end }}

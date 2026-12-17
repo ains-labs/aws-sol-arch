@@ -1,0 +1,10 @@
+sequenceDiagram
+    accTitle: 개발자가 퇴사해도 월말 집계는 계속 돌아갈까?
+    accDescr: 시험 성공과 실제 호출 신원을 구분해 개인 계정 의존성을 판단하는 순서
+    participant A as 설계 검토자
+    participant B as 배치 담당
+    participant C as 기록 보관처
+    A->>B: 전용 신원으로 시험 요청
+    B->>C: 실행과 결과 기록
+    C-->>A: 실제 호출 신원 반환
+    A-->>B: 신원 일치 여부로 전환 판단

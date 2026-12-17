@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>출고 프로그램에 인터넷 전체 접근이 필요할까? | 클라우드 보안 아키텍트 핸드북</title><link rel="stylesheet" href="/aws-sol-arch/site.css"><link rel="stylesheet" href="/aws-sol-arch/portal.css"></head>
+<body><a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="site-header wrap"><a class="brand" href="/aws-sol-arch/" aria-label="aws-sol-arch 홈"><span class="brand-mark" aria-hidden="true">A/</span><span>aws-sol-arch<span class="brand-sub">DOCUMENTATION PORTAL</span></span></a>
+<nav aria-label="주 메뉴"><a href="/aws-sol-arch/#categories">카테고리</a><a href="/aws-sol-arch/search/">전체 검색</a><a href="/aws-sol-arch/about/">포털 안내</a></nav>
+<nav class="category-nav" aria-label="문서 카테고리"><a href="/aws-sol-arch/topics/landing-zone/">랜딩 존 거버넌스</a><a href="/aws-sol-arch/topics/review/">보안 아키텍처 리뷰</a><a href="/aws-sol-arch/topics/posture/">취약점·컴플라이언스</a><a href="/aws-sol-arch/topics/ccoe/">CCoE 리더십</a></nav></header>
+<main id="main"><div class="article-shell wrap"><article>
+<a class="back-link" href="/aws-sol-arch/topics/review/">← 보안 아키텍처 리뷰 문서 목록</a>
+<header class="article-header"><p class="eyebrow">AWS SOLUTION ARCHITECTURE</p><h1>출고 프로그램에 인터넷 전체 접근이 필요할까?</h1><p class="article-description">외부로 보내는 통신의 목적지와 실패 시 동작을 검토합니다.</p><p class="small-note"><span class="state"><a href="/aws-sol-arch/topics/review/#r2">R2 · 통신 경로</a></span></p></header>
+<div class="article-content"><p>공장 출고 프로그램이 운송사에 송장 번호를 보냅니다. 새 연동 제안에는 “택배사 연결을 위해 외부 통신 허용”이라고만 적혀 있습니다.</p>
+<h2 id="판단에-쓸-기록">판단에 쓸 기록</h2>
+<ul>
+<li><strong>계약한 목적지:</strong> 운송사가 승인한 접수 경로 하나와 시험용 주소가 있습니다.</li>
+<li><strong>장애 시 요구:</strong> 접수 실패 시 요청을 보관하고 운영자에게 알려야 합니다. 다른 업체로 자동 전달한다는 승인은 없습니다.</li>
+</ul>
+<h2 id="내-판단">내 판단</h2>
+<p>어떤 범위의 통신을 승인 대상으로 삼을까요? 내 결정과 확신도, 그 결정을 뒤집을 증거를 먼저 적어 보세요.</p>
+<details class="answer callout"><summary>내 판단을 적은 뒤 해설 보기</summary><div><p><strong>운송사의 승인된 접수 경로로만 보내는 안을 검토합니다.</strong></p>
+<ul>
+<li><strong>정상 경로:</strong> 합성 송장 번호가 지정 목적지에 도착하고 접수 번호가 돌아오는지 확인합니다. 전송 내용을 필요 이상 로그에 남기지 않습니다.</li>
+<li><strong>허용 목록 밖:</strong> 팀이 관리하는 시험 주소 하나를 목록 밖에 둡니다. 같은 출고 프로그램에서 합성 요청을 보내고, 네트워크 정책이 그 요청을 거부했다는 기록을 확인합니다. 주소가 응답하지 않았다는 사실만으로는 차단됐다고 판정하지 않습니다.</li>
+<li><strong>실패 경로:</strong> 승인된 시험에서 접수처가 응답하지 않으면 다른 외부 주소로 보내지 않고 대기 기록과 알림이 남아야 합니다.</li>
+</ul></div></details>
+
+<h2 id="조건을-하나-바꾼다면">조건을 하나 바꾼다면?</h2>
+<p>운송사에서 예비 접수 주소를 새로 알려 왔습니다. 기존 승인을 그대로 적용해도 될까요?</p>
+<details class="answer callout"><summary>내 판단을 적은 뒤 해설 보기</summary><div><p><strong>예비 주소도 정식 목적지인지 확인한 뒤 변경 범위로 심사합니다.</strong></p>
+<ul>
+<li><strong>확인할 것:</strong> 승인된 연락 채널에서 소유자와 처리할 데이터를 확인합니다.</li>
+<li><strong>시험할 것:</strong> 승인 후 합성 요청으로 정상·예비 전환을 확인합니다. 검증 전에는 대기 절차를 유지합니다.</li>
+</ul></div></details>
+
+<p><img src="sequence.svg" alt="외부 목적지를 지정하고 실패했을 때 승인 밖 전송이 일어나지 않는지 확인하는 순서"></p>
+<p><a href="sequence.svg">그림 크게 보기</a> · <a href="sequence.mmd">Mermaid 원본</a> · <a href="../review/">기본편: 보안 아키텍처 리뷰</a></p>
+</div>
+<nav class="pager-nav" aria-label="장 이동"><a href="/aws-sol-arch/handbook/workload-identity/">← 이전 장 · 개발자가 퇴사해도 월말 집계는 계속 돌아갈까?</a><a href="/aws-sol-arch/handbook/read-trace/">다음 장 · 로그인이 찍히면 누가 원본 파일을 읽었는지도 알 수 있을까? →</a><a href="/aws-sol-arch/handbook/">전체 목차</a></nav></article>
+<aside class="article-sidebar"><details open><summary>이 글의 순서</summary><nav id="TableOfContents">
+  <ul>
+    <li><a href="#판단에-쓸-기록">판단에 쓸 기록</a></li>
+    <li><a href="#내-판단">내 판단</a></li>
+    <li><a href="#조건을-하나-바꾼다면">조건을 하나 바꾼다면?</a></li>
+  </ul>
+</nav></details></aside></div></main>
+<footer class="site-footer wrap"><p>가상 사례이며 현대·메가존의 정책이나 운영 실적이 아닙니다.</p><p class="mono">HUGO / STATIC SITE · <a href="https://github.com/ains-labs/aws-sol-arch">문서 원본</a></p></footer></body></html>

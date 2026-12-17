@@ -13,12 +13,9 @@
 
 ## 주제별 추가 사례
 
-| 카테고리 | 사례 1 | 사례 2 | 사례 3 |
-|---|---|---|---|
-| 계정과 랜딩 존 | [소유자 없는 비용 명세](content/handbook/owner-tag/index.md) | [구독 이동 전 권한 비교](content/handbook/subscription-move/index.md) | [로그 수집 공백 복구](content/handbook/log-gap/index.md) |
-| 보안 아키텍처 리뷰 | [야간 배치의 비밀번호 교체](content/handbook/nightly-secret/index.md) | [복구 계정의 암호화 키](content/handbook/restore-key/index.md) | [협력사 전용 회선 전환](content/handbook/partner-route/index.md) |
-| 취약점·컴플라이언스 | [주말을 포함한 수정 기한](content/handbook/weekend-sla/index.md) | [이상 로그인과 패치 분리](content/handbook/login-alert/index.md) | [분기 권한 검토의 감사 증거](content/handbook/audit-period/index.md) |
-| CCoE 리더십 | [표준 개정과 전환 기한](content/handbook/standard-rollout/index.md) | [운영 인력 우선순위](content/handbook/competing-requests/index.md) | [신입 당직자의 중지 판단](content/handbook/oncall-rehearsal/index.md) |
+[공개 사례 지도](https://ains-labs.github.io/aws-sol-arch/handbook/#주제별-추가-사례)에는 기본편을 제외한 32편을 **4개 업무 × 4개 판단 유형 × 유형당 2편**으로 배치했습니다. 태그나 제품이 아니라 사례가 마지막에 요구하는 결정을 기준으로 찾습니다. 여러 결정을 포함하는 실제 사건은 각각의 결정으로 나눕니다.
+
+새 사례에는 `topics` 하나와 `decision` 하나를 지정합니다. 같은 값이 목차·카테고리·본문의 분류 링크에 쓰입니다. 기본편에는 `decision`을 붙이지 않습니다.
 
 ## 읽고 고치기
 

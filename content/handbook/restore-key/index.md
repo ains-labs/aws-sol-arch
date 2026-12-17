@@ -2,6 +2,7 @@
 title: "백업 성공 표시만으로 복구 설계를 승인할까?"
 weight: 13
 topics: [review]
+decision: "R3 · 업무 데이터 보호와 복구"
 description: "복구 계정의 암호화 키 · 무엇을 확인해야 두 시간 복구 목표를 승인할 수 있을까요?"
 ---
 

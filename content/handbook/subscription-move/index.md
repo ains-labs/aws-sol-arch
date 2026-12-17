@@ -2,6 +2,7 @@
 title: "개발용 Azure 구독을 운영 관리 그룹으로 옮겨도 될까?"
 weight: 10
 topics: [landing-zone]
+decision: "G2 · 소속과 책임 변경"
 description: "구독 이동 전 권한 비교 · 오늘 바로 운영 구독을 이동할까요?"
 ---
 

@@ -2,6 +2,7 @@
 title: "협력사 회선이 늦으면 인터넷 경로를 남겨도 될까?"
 weight: 14
 topics: [review]
+decision: "R2 · 통신 경로"
 description: "협력사 전용 회선 전환 · 협력사에 전환 완료를 알려도 될까요?"
 ---
 

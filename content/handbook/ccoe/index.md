@@ -11,7 +11,7 @@ description: "기술 판단을 경영진의 결정으로 바꾸고, 다음 엔�
 
 처음 읽는다면: [쉬운 사례 · 아침 보고서 교대 인계](../shift-handover/)
 
-더 연습하기: [표준 개정과 전환 기한](../standard-rollout/) · [운영 인력 우선순위](../competing-requests/) · [신입 당직자의 중지 판단](../oncall-rehearsal/)
+더 연습하기: [CCoE 리더십의 판단 유형별 사례](../../topics/ccoe/)
 
 ## 같은 사실에서 서로 다른 결정 끌어내기
 

@@ -1,0 +1,10 @@
+sequenceDiagram
+    accTitle: 수정은 앱 팀, 재검사는 운영팀이라면 누가 티켓을 맡을까?
+    accDescr: 진행 책임자가 수정·배포·독립 검증의 인수 기록을 연결하는 순서
+    participant A as 앱 팀
+    participant B as 운영 리더
+    participant C as 검증자
+    A->>B: 수정 버전과 인수 요청
+    B-->>A: 배포 담당과 시간 확인
+    B->>C: 실행 식별자로 검증 요청
+    C-->>B: 해소 결과 또는 보류 근거

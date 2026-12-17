@@ -1,0 +1,10 @@
+sequenceDiagram
+    accTitle: 로그인이 찍히면 누가 원본 파일을 읽었는지도 알 수 있을까?
+    accDescr: 로그인 기록 대신 사용자별 파일 읽기 두 건을 끝까지 추적하는 순서
+    participant A as 검토자
+    participant B as 시험 사용자
+    participant C as 중앙 보관처
+    A->>B: 서로 다른 파일 읽기 요청
+    B->>C: 두 읽기 이벤트
+    C-->>A: 사용자와 파일별 기록
+    A->>A: 요청별 연결 가능 여부 판정

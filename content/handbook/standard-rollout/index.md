@@ -2,6 +2,7 @@
 title: "표준을 오늘 바꾸면 운영 중인 서비스도 오늘부터 위반일까?"
 weight: 18
 topics: [ccoe]
+decision: "C1 · 표준과 런북 발행"
 description: "표준 개정과 전환 기한 · 두 서비스에 같은 조치를 요청할까요?"
 ---
 

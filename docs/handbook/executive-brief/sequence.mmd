@@ -1,0 +1,10 @@
+sequenceDiagram
+    accTitle: 발견 건수가 두 배가 되면 경영진에 악화라고 보고할까?
+    accDescr: 비교 가능한 집단과 새로 관측한 집단을 나눠 경영진에게 설명하는 순서
+    participant A as 보안 분석가
+    participant B as CCoE 리드
+    participant C as 고객 책임자
+    A->>B: 기존 계정과 신규 계정 분리 집계
+    B->>A: 규칙과 대상 일치 확인
+    B->>C: 비교 가능한 수치와 공백 보고
+    C-->>B: 영향 분석과 다음 보고 요청

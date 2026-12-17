@@ -1,6 +1,6 @@
 {{ define "main" }}<div class="article-shell wrap"><article>
 {{ with .GetTerms "topics" }}{{ range . }}<a class="back-link" href="{{ .RelPermalink }}">← {{ .Title }} 문서 목록</a>{{ end }}{{ else }}<a class="back-link" href="{{ site.Home.RelPermalink }}">← 포털 홈</a>{{ end }}
-<header class="article-header"><p class="eyebrow">AWS SOLUTION ARCHITECTURE</p><h1>{{ .Title }}</h1><p class="article-description">{{ .Description }}</p><p class="small-note"><span class="state">{{ if eq .Section "handbook" }}사례 {{ .Weight }}장{{ else }}안내{{ end }}</span></p></header>
+<header class="article-header"><p class="eyebrow">AWS SOLUTION ARCHITECTURE</p><h1>{{ .Title }}</h1><p class="article-description">{{ .Description }}</p><p class="small-note"><span class="state">{{ with .Params.decision }}<a href="{{ (index ($.GetTerms "topics") 0).RelPermalink }}#{{ lower (index (split . " · ") 0) }}">{{ . }}</a>{{ else }}{{ if eq .Section "handbook" }}기본편 {{ .Weight }}장{{ else }}안내{{ end }}{{ end }}</span></p></header>
 <div class="article-content">{{ .Content }}</div>
 {{ if eq .Section "handbook" }}<nav class="pager-nav" aria-label="장 이동">{{ with .NextInSection }}<a href="{{ .RelPermalink }}">← 이전 장 · {{ .Title }}</a>{{ end }}{{ with .PrevInSection }}<a href="{{ .RelPermalink }}">다음 장 · {{ .Title }} →</a>{{ end }}<a href="{{ .Parent.RelPermalink }}">전체 목차</a></nav>{{ end }}</article>
 <aside class="article-sidebar"><details open><summary>이 글의 순서</summary>{{ .TableOfContents }}</details></aside></div>{{ end }}

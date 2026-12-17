@@ -2,6 +2,7 @@
 title: "낮 보고서가 열리면 이전 비밀번호를 꺼도 될까?"
 weight: 12
 topics: [review]
+decision: "R1 · 사람과 작업의 신원"
 description: "야간 배치의 비밀번호 교체 · 웹 화면만 보고 기존 비밀번호를 바로 폐기해도 될까요?"
 ---
 

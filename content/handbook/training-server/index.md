@@ -2,6 +2,7 @@
 title: "쉬운 사례 · 금요일에 교육 서버를 지워도 될까?"
 weight: 5
 topics: [landing-zone]
+decision: "G4 · 사용 종료와 보존"
 description: "‘교육용’이라는 이름표와 폐기 승인이 어떻게 다른지, 하루짜리 실습으로 익힌다."
 ---
 

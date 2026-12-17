@@ -1,0 +1,10 @@
+sequenceDiagram
+    accTitle: 보관 기한이 끝난 폐기 계정의 마지막 사본도 지울까?
+    accDescr: 삭제 중지 해제 여부와 자료 분리 가능성을 확인해 삭제 범위를 제한하는 순서
+    participant A as 보관 책임자
+    participant B as 조사 담당
+    participant C as 폐기 승인자
+    A->>B: 조사 대상 기간 확인
+    B-->>A: 4월 삭제 중지
+    A->>C: 분리 가능한 5월분만 심사 요청
+    C-->>A: 대상 한정 결정

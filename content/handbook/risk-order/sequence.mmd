@@ -1,0 +1,10 @@
+sequenceDiagram
+    accTitle: 같은 위험 등급 두 건 중 어느 것을 먼저 완화할까?
+    accDescr: 같은 등급에서 실제 노출을 비교하고 활동 신호가 생기면 별도 대응으로 전환하는 순서
+    participant A as 보안 당직
+    participant B as 서비스 담당
+    participant C as 운영 리더
+    A->>B: 노출 경로와 사용 여부 확인
+    B-->>A: 두 환경의 근거
+    A->>C: 우선 완화와 후속 처리 요청
+    C-->>A: 담당자와 기한 확정

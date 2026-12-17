@@ -2,6 +2,7 @@
 title: "오늘 찍은 화면으로 지난 분기 권한 검토를 증명할까?"
 weight: 17
 topics: [posture]
+decision: "P4 · 통제 입증과 감사 보고"
 description: "분기 권한 검토의 감사 증거 · 감사자에게 세 달 모두 검토했다고 답할 수 있을까요?"
 ---
 

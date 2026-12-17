@@ -1,11 +1,17 @@
 sequenceDiagram
-    accTitle: 로그 수집 공백 복구
-    accDescr: 현재 경로 복구와 과거 세 작업의 기록 복원을 별도로 확인하는 순서
-    participant A as 운영 당직
-    participant B as 중앙 보관처
-    participant C as 별도 보관처
-    A->>B: 복구 후 시험 이벤트 확인
-    B-->>A: 09시 35분 이벤트 도착
-    A->>C: 공백 시간의 세 작업 대조
-    C-->>A: 두 작업의 원본 기록
-    Note over A: 나머지 한 건은 미확인으로 기록
+    accTitle: 로그 전달 경로의 복구 완료 조건
+    accDescr: 설정 저장 뒤 같은 프로젝트의 시험 이벤트가 중앙에서 확인될 때만 해당 경로의 복구를 기록한다.
+    participant A as 당직자
+    participant B as 품질팀 프로젝트
+    participant C as 중앙 보관처
+    A->>B: 승인된 설정 복원 · 시험 이벤트 생성
+    B-->>A: 프로젝트와 이벤트 식별자
+    A->>C: 같은 프로젝트와 식별자로 조회
+    alt 도착 확인
+        C-->>A: 시험 이벤트 일치
+        Note over A: 시험 경로만 복구 완료
+    else 찾지 못함
+        C-->>A: 일치하는 결과 없음
+        Note over A: 완료 보류 · 전달 상태 점검
+    end
+    Note over A: 이전 30분의 세 작업은 별도 조사

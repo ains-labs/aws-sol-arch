@@ -1,1 +1,6 @@
-{{ define "main" }}<section class="list-page wrap"><p class="eyebrow">APPLICATION NOTES</p><h1>{{ .Title }}</h1>{{ with .Description }}<p>{{ . }}</p>{{ end }}<div class="article-content">{{ .Content }}</div>{{ partial "search-form.html" . }}{{ partial "entries.html" . }}</section>{{ end }}
+{{ define "main" }}
+<section class="list-page wrap"><p class="eyebrow">APPLICATION NOTES</p><h1>{{ .Title }}</h1>
+{{ with .Description }}<p>{{ . }}</p>{{ end }}{{ partial "search-form.html" . }}
+<div class="article-content">{{ .Content }}</div>
+{{ if not (or (eq .Kind "term") (and (eq .Kind "section") (eq .Section "handbook"))) }}{{ partial "entries.html" . }}{{ end }}
+</section>{{ end }}

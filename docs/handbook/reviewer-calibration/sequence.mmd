@@ -1,0 +1,10 @@
+sequenceDiagram
+    accTitle: 두 엔지니어가 같은 답을 냈다면 둘 다 검토를 맡겨도 될까?
+    accDescr: 결론보다 근거와 변형 사례의 판단을 평가해 기술 검토 위임 범위를 정하는 순서
+    participant A as 멘토
+    participant B as 엔지니어
+    participant C as 운영 리더
+    A->>B: 같은 결론의 이유를 설명해 달라고 요청
+    A->>B: 서명 대상이 다른 변형 표본
+    B-->>A: 보류 근거와 다음 요청
+    A->>C: 검증된 기술 검토 범위 전달

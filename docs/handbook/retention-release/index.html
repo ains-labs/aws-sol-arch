@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>보관 기한이 끝난 폐기 계정의 마지막 사본도 지울까? | 클라우드 보안 아키텍트 핸드북</title><link rel="stylesheet" href="/aws-sol-arch/site.css"><link rel="stylesheet" href="/aws-sol-arch/portal.css"></head>
+<body><a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="site-header wrap"><a class="brand" href="/aws-sol-arch/" aria-label="aws-sol-arch 홈"><span class="brand-mark" aria-hidden="true">A/</span><span>aws-sol-arch<span class="brand-sub">DOCUMENTATION PORTAL</span></span></a>
+<nav aria-label="주 메뉴"><a href="/aws-sol-arch/#categories">카테고리</a><a href="/aws-sol-arch/search/">전체 검색</a><a href="/aws-sol-arch/about/">포털 안내</a></nav>
+<nav class="category-nav" aria-label="문서 카테고리"><a href="/aws-sol-arch/topics/landing-zone/">랜딩 존 거버넌스</a><a href="/aws-sol-arch/topics/review/">보안 아키텍처 리뷰</a><a href="/aws-sol-arch/topics/posture/">취약점·컴플라이언스</a><a href="/aws-sol-arch/topics/ccoe/">CCoE 리더십</a></nav></header>
+<main id="main"><div class="article-shell wrap"><article>
+<a class="back-link" href="/aws-sol-arch/topics/landing-zone/">← 랜딩 존 거버넌스 문서 목록</a>
+<header class="article-header"><p class="eyebrow">AWS SOLUTION ARCHITECTURE</p><h1>보관 기한이 끝난 폐기 계정의 마지막 사본도 지울까?</h1><p class="article-description">정상 보존 기한과 별도 삭제 중지 요청을 구분합니다.</p><p class="small-note"><span class="state"><a href="/aws-sol-arch/topics/landing-zone/#g4">G4 · 사용 종료와 보존</a></span></p></header>
+<div class="article-content"><p>폐기할 계정의 원본은 이미 정리했고, 독립된 보관 계정에 마지막 사본이 있습니다. 기본 보존 기한이 오늘 끝납니다. 이 사례의 보존 기준은 별도 조사 대상이면 해제 통보 전까지 삭제하지 않는 것입니다.</p>
+<h2 id="판단에-쓸-기록">판단에 쓸 기록</h2>
+<ul>
+<li><strong>자료 목록:</strong> 4월분과 5월분이 날짜별로 분리돼 있습니다.</li>
+<li><strong>조사 통보:</strong> 4월분은 삭제 중지 대상입니다. 5월분에는 중지 통보가 없고 보존 기한은 끝났습니다.</li>
+</ul>
+<h2 id="내-판단">내 판단</h2>
+<p>두 달 자료를 한 번에 삭제 승인할 수 있을까요? 내 결정과 확신도, 그 결정을 뒤집을 증거를 먼저 적어 보세요.</p>
+<details class="answer callout"><summary>내 판단을 적은 뒤 해설 보기</summary><div><p><strong>4월분은 보존하고, 5월분만 정해진 폐기 승인 절차에 올립니다.</strong></p>
+<ul>
+<li><strong>4월분:</strong> 담당자는 중지 통보 번호, 자료 범위와 보관 책임자를 연결합니다. 원래 기한이 지났다는 이유로 보존을 해제하지 않습니다.</li>
+<li><strong>5월분:</strong> 다른 보존 의무와 의존성이 없는지 확인한 뒤 위임된 폐기 승인자에게 요청합니다. 기한 도래와 삭제 승인은 다릅니다.</li>
+</ul></div></details>
+
+<h2 id="조건을-하나-바꾼다면">조건을 하나 바꾼다면?</h2>
+<p>사본을 다시 확인하니 두 달 자료가 분리되지 않은 단일 묶음이고, 검증된 부분 삭제 방법도 없습니다. 5월분 승인을 받으면 묶음 전체를 지워도 될까요?</p>
+<details class="answer callout"><summary>내 판단을 적은 뒤 해설 보기</summary><div><p><strong>묶음 전체를 보존하고 분리·검증 방안을 보관 책임자에게 요청합니다.</strong></p>
+<ul>
+<li><strong>이유:</strong> 5월분 승인으로 4월분 삭제 중지가 풀리지는 않습니다.</li>
+<li><strong>재판단:</strong> 보존할 자료의 무결성과 복구 가능성을 확인하고, 분리된 폐기 대상에 대해 다시 승인받습니다.</li>
+</ul></div></details>
+
+<p><img src="sequence.svg" alt="삭제 중지 해제 여부와 자료 분리 가능성을 확인해 삭제 범위를 제한하는 순서"></p>
+<p><a href="sequence.svg">그림 크게 보기</a> · <a href="sequence.mmd">Mermaid 원본</a> · <a href="../landing-zone/">기본편: 랜딩 존 거버넌스</a></p>
+</div>
+<nav class="pager-nav" aria-label="장 이동"><a href="/aws-sol-arch/handbook/guardrail-scope/">← 이전 장 · 한 계정의 리전 제한을 모든 OU에 적용해도 될까?</a><a href="/aws-sol-arch/handbook/workload-identity/">다음 장 · 개발자가 퇴사해도 월말 집계는 계속 돌아갈까? →</a><a href="/aws-sol-arch/handbook/">전체 목차</a></nav></article>
+<aside class="article-sidebar"><details open><summary>이 글의 순서</summary><nav id="TableOfContents">
+  <ul>
+    <li><a href="#판단에-쓸-기록">판단에 쓸 기록</a></li>
+    <li><a href="#내-판단">내 판단</a></li>
+    <li><a href="#조건을-하나-바꾼다면">조건을 하나 바꾼다면?</a></li>
+  </ul>
+</nav></details></aside></div></main>
+<footer class="site-footer wrap"><p>가상 사례이며 현대·메가존의 정책이나 운영 실적이 아닙니다.</p><p class="mono">HUGO / STATIC SITE · <a href="https://github.com/ains-labs/aws-sol-arch">문서 원본</a></p></footer></body></html>

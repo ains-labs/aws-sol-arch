@@ -2,6 +2,7 @@
 title: "금요일 오후에 발견한 취약점, 72시간은 언제 끝날까?"
 weight: 15
 topics: [posture]
+decision: "P3 · 조치 기한과 종결"
 description: "주말을 포함한 수정 기한 · 이 건은 기한 내 완료인가요, 기한 초과 후 완료인가요?"
 ---
 

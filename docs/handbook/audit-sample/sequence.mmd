@@ -1,0 +1,10 @@
+sequenceDiagram
+    accTitle: 표본 5건이 모두 맞으면 변경 50건 모두 통과일까?
+    accDescr: 표본의 고유 변경 번호와 전체 대장을 대조해 감사 결론의 범위를 정하는 순서
+    participant A as 감사 담당
+    participant B as 운영팀
+    participant C as 통제 소유자
+    A->>B: 변경 대장과 표본 기준 요청
+    B-->>A: 전체 목록과 일반 변경 5건
+    A->>C: 긴급 변경 미검증 알림
+    C-->>A: 추가 표본과 후속 점검 합의

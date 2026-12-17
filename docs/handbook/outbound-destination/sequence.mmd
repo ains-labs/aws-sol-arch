@@ -1,0 +1,12 @@
+sequenceDiagram
+    accTitle: 출고 프로그램에 인터넷 전체 접근이 필요할까?
+    accDescr: 외부 목적지를 지정하고 실패했을 때 승인 밖 전송이 일어나지 않는지 확인하는 순서
+    participant A as 출고 프로그램
+    participant B as 송신 정책
+    participant C as 운송사 시험 접수처
+    A->>B: 지정 주소에 합성 송장 요청
+    B->>C: 허용된 경로로 전달
+    C-->>A: 접수 번호 반환
+    A->>B: 목록 밖의 팀 시험 주소로 요청
+    B-->>A: 정책 거부 · 차단 기록 확인
+    Note over A,C: 접수 장애 시 대기 · 운영자에게 알림

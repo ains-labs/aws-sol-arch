@@ -2,6 +2,7 @@
 title: "쉬운 사례 · 서버 네 대 중 몇 대를 점검했을까?"
 weight: 7
 topics: [posture]
+decision: "P1 · 점검 대상과 수집 범위"
 description: "출석부처럼 자산 대장과 검사 기록을 맞춰 보고, ‘문제 없음’과 ‘검사 안 함’을 구분한다."
 ---
 

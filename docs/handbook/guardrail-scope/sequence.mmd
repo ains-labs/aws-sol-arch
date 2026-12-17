@@ -1,0 +1,11 @@
+sequenceDiagram
+    accTitle: 한 계정의 리전 제한을 모든 OU에 적용해도 될까?
+    accDescr: 정책 자체의 거부와 승인된 백업의 성공을 짝지어 운영 확대를 판단하는 순서
+    participant A as 플랫폼 팀
+    participant B as 시험 계정
+    participant C as 백업 담당
+    A->>B: 금지 지역 요청 시험
+    A->>C: 승인된 백업 시험 요청
+    B-->>A: 거부 사유와 적용 정책
+    C-->>A: 백업 결과
+    Note over A: 두 조건 확인 뒤 확대

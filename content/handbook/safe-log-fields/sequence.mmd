@@ -1,0 +1,10 @@
+sequenceDiagram
+    accTitle: 오류를 추적하려면 작업자 명단까지 로그에 남겨야 할까?
+    accDescr: 로그를 덜 남겨도 장애를 찾을 수 있는지와 원본에 제외 값이 없는지를 함께 확인하는 순서
+    participant A as 개발팀
+    participant B as 시험 담당
+    participant C as 운영팀
+    A->>B: 허용 필드와 합성 표식 전달
+    B->>C: 정상 및 오류 경로의 기록 제공
+    C-->>B: 배치 추적과 원본 노출 결과
+    B-->>A: 필드 설계 승인 또는 보완

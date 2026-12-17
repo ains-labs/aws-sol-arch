@@ -2,6 +2,7 @@
 title: "엔지니어 한 명에게 긴급 작업 두 건이 들어오면?"
 weight: 19
 topics: [ccoe]
+decision: "C2 · 실행 책임과 자원 배정"
 description: "운영 인력 우선순위 · 기술 리드는 누구에게 먼저 무엇을 요청할까요?"
 ---
 

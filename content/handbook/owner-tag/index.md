@@ -2,6 +2,7 @@
 title: "담당자 이름이 비어 있는 서버, 지난달 비용을 누가 맡을까?"
 weight: 9
 topics: [landing-zone]
+decision: "G2 · 소속과 책임 변경"
 description: "소유자 없는 비용 명세 · 어느 팀에 비용을 배정할까요?"
 ---
 

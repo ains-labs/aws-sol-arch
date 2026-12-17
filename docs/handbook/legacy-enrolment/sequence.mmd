@@ -1,0 +1,10 @@
+sequenceDiagram
+    accTitle: 이미 운영 중인 계정도 새 계정처럼 등록할까?
+    accDescr: 기존 업무의 실행과 과거 로그 보존을 각각 확인하고 계정을 편입하는 순서
+    participant A as 공장 팀
+    participant B as 플랫폼 팀
+    participant C as 보관 담당
+    A->>B: 기존 작업과 보관 기록 전달
+    B->>B: 편입 조건으로 작업 시험
+    B->>C: 이전 기간 기록 열람 확인
+    C-->>B: 접근 결과로 진행 또는 보류

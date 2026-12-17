@@ -1,0 +1,10 @@
+sequenceDiagram
+    accTitle: 계정 3개를 연결했으면 모든 리전이 점검 대상일까?
+    accDescr: 자산 대장의 계정·리전 조합을 분모로 놓고 성공한 조합만 분자에 넣는 순서
+    participant A as 자산 담당
+    participant B as 보안 당직
+    participant C as 리전 담당
+    A->>B: 사용 중인 계정과 리전 목록
+    B->>C: 조합별 최신 검사 결과 요청
+    C-->>B: 성공 기록이 있는 조합
+    B-->>A: 점검률과 대장 차이 전달

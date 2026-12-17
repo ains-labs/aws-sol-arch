@@ -6,7 +6,7 @@
 <nav class="category-nav" aria-label="문서 카테고리"><a href="/aws-sol-arch/topics/landing-zone/">랜딩 존 거버넌스</a><a href="/aws-sol-arch/topics/review/">보안 아키텍처 리뷰</a><a href="/aws-sol-arch/topics/posture/">취약점·컴플라이언스</a><a href="/aws-sol-arch/topics/ccoe/">CCoE 리더십</a></nav></header>
 <main id="main"><div class="article-shell wrap"><article>
 <a class="back-link" href="/aws-sol-arch/topics/review/">← 보안 아키텍처 리뷰 문서 목록</a>
-<header class="article-header"><p class="eyebrow">AWS SOLUTION ARCHITECTURE</p><h1>낮 보고서가 열리면 이전 비밀번호를 꺼도 될까?</h1><p class="article-description">야간 배치의 비밀번호 교체 · 웹 화면만 보고 기존 비밀번호를 바로 폐기해도 될까요?</p><p class="small-note"><span class="state">사례 12장</span></p></header>
+<header class="article-header"><p class="eyebrow">AWS SOLUTION ARCHITECTURE</p><h1>낮 보고서가 열리면 이전 비밀번호를 꺼도 될까?</h1><p class="article-description">야간 배치의 비밀번호 교체 · 웹 화면만 보고 기존 비밀번호를 바로 폐기해도 될까요?</p><p class="small-note"><span class="state"><a href="/aws-sol-arch/topics/review/#r1">R1 · 사람과 작업의 신원</a></span></p></header>
 <div class="article-content"><p>품질팀은 보고서 데이터베이스에 접속하는 비밀번호를 교체하고 있습니다. 가상 연습에서 두 자격 증명을 잠깐 함께 쓸 수 있고, 유출 징후는 없습니다. 낮에 쓰는 웹 화면은 새 값으로 잘 열립니다.</p>
 <h2 id="판단에-쓸-기록">판단에 쓸 기록</h2>
 <ul>
@@ -34,7 +34,7 @@
 <p><img src="sequence.svg" alt="정기 교체 때는 두 사용처를 확인하고 노출 신고가 있으면 사고 대응으로 전환하는 순서"></p>
 <p><a href="sequence.svg">그림 크게 보기</a> · <a href="sequence.mmd">Mermaid 원본</a> · <a href="../review/">기본편: 보안 아키텍처 리뷰</a></p>
 </div>
-<nav class="pager-nav" aria-label="장 이동"><a href="/aws-sol-arch/handbook/log-gap/">← 이전 장 · 로그가 다시 도착하면 비어 있는 30분도 정상일까?</a><a href="/aws-sol-arch/handbook/restore-key/">다음 장 · 백업 성공 표시만으로 복구 설계를 승인할까? →</a><a href="/aws-sol-arch/handbook/">전체 목차</a></nav></article>
+<nav class="pager-nav" aria-label="장 이동"><a href="/aws-sol-arch/handbook/log-gap/">← 이전 장 · 로그 전달 설정을 되돌렸습니다. 언제 복구 완료로 표시할까요?</a><a href="/aws-sol-arch/handbook/restore-key/">다음 장 · 백업 성공 표시만으로 복구 설계를 승인할까? →</a><a href="/aws-sol-arch/handbook/">전체 목차</a></nav></article>
 <aside class="article-sidebar"><details open><summary>이 글의 순서</summary><nav id="TableOfContents">
   <ul>
     <li><a href="#판단에-쓸-기록">판단에 쓸 기록</a></li>

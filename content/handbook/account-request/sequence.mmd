@@ -1,0 +1,10 @@
+sequenceDiagram
+    accTitle: 새 AWS 계정을 요청한 팀, 비용 승인만으로 발급할까?
+    accDescr: 비용 결재와 운영 소유자 확인을 나눠 합성 자료용 계정 발급을 결정하는 순서
+    participant A as 품질팀
+    participant B as 플랫폼 팀
+    participant C as 운영 소유자
+    A->>B: 예산과 합성 자료용 신청서
+    B-->>A: 소유자 확인 요청
+    C-->>B: 인수 확인
+    B-->>A: 승인 범위로 발급 후 인계 시험

@@ -2,6 +2,7 @@
 title: "쉬운 사례 · 숨긴 시트가 있는 엑셀을 보내도 될까?"
 weight: 6
 topics: [review]
+decision: "R3 · 업무 데이터 보호와 복구"
 description: "협력사에 표 한 장을 보낼 때, 파일 안의 내용과 파일을 열 수 있는 사람을 따로 확인한다."
 ---
 
