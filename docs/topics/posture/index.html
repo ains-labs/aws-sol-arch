@@ -9,6 +9,11 @@
 <p>관측 범위와 SLA, 종결 판정과 감사 증거</p><form class="site-search" role="search" action="/aws-sol-arch/search/" method="get"><label for="site-search-q">문서 검색</label><label class="category-select" for="site-search-category">카테고리 <select id="site-search-category" name="category"><option value="all">전체 카테고리</option><option value="landing-zone">랜딩 존 거버넌스</option><option value="review">보안 아키텍처 리뷰</option><option value="posture" selected>취약점·컴플라이언스</option><option value="ccoe">CCoE 리더십</option></select></label><div class="search-fields"><input id="site-search-q" name="q" type="search" maxlength="200" placeholder="제목, 본문 또는 키워드" aria-describedby="search-help"><button type="submit">검색</button></div><p id="search-help">전체 또는 선택한 카테고리의 제목·설명·본문을 검색합니다.</p></form>
 
 <div class="article-content"><p>운영 결과를 받아 무엇을 판단하나요? 검사한 <strong>대상 수</strong>를 정하면 수집 범위, 열린 <strong>발견의 성격이나 순서</strong>를 정하면 분류, <strong>한 건을 언제 닫을지</strong> 정하면 기한과 종결, 특정 <strong>기간의 통제를 어디까지 입증할지</strong> 정하면 감사 보고입니다.</p>
+<h2 id="컨셉맵">컨셉맵</h2>
+<p><strong>어떤 취약점을 닫고, 어디까지 보고할 수 있을까?</strong></p>
+<p><img src="concept-map.svg" alt="자산 대장은 점검의 분모를 정한다. 발견 건은 위험에 따라 조치하고 같은 대상을 재검사한다. 감사 보고에는 점검 범위와 기간 내 검증 기록이 함께 필요하다."></p>
+<p><a href="concept-map.svg">그림 크게 보기</a> · <a href="concept-map.mmd">Mermaid 원본</a></p>
+<p><a href="#p1">대상 대장(P1)</a>에 있지만 검사 기록이 없는 서버는 ‘발견 0건’이 아니라 ‘미점검’입니다. <a href="#p2">위험도(P2)</a>는 무엇부터 고칠지 정하고, <a href="#p3">같은 대상의 재검사(P3)</a>는 그 건을 닫을 근거가 됩니다. <a href="#p4">분기 감사(P4)</a>에는 당시 확인한 범위와 검증 기록을 내고, 빈 기간은 따로 표시합니다.</p>
 
 
 

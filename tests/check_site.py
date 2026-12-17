@@ -57,6 +57,14 @@ for topic_slug, cases in topics.items():
     topic = f'topics/{topic_slug}/'
     assert f'/aws-sol-arch/{topic}' in home, topic_slug
     listing = (site / topic / 'index.html').read_text()
+    assert re.search(r'<img\b[^>]*src="concept-map.svg"[^>]*alt="[^"]+"', listing), topic_slug
+    for asset in ('concept-map.svg', 'concept-map.mmd'):
+        assert f'href="{asset}"' in listing and (site / topic / asset).is_file(), (topic_slug, asset)
+    diagram = ET.parse(site / topic / 'concept-map.svg').getroot()
+    assert diagram.find('{*}title') is not None and diagram.find('{*}desc') is not None, topic_slug
+    labels = ' '.join(diagram.itertext())
+    for code in groups[topic_slug]:
+        assert code.upper() in labels and f'href="#{code}"' in listing, code
     assert listing.count('class="decision-group"') == len(groups[topic_slug]), topic_slug
     for code, group_cases in groups[topic_slug].items():
         for view in (index, listing):
