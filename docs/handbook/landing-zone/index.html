@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>계정을 만들었다. 운영을 시작해도 될까? | 클라우드 보안 아키텍트 핸드북</title><link rel="stylesheet" href="/aws-sol-arch/site.css"></head>
+<body><a class="skip" href="#main">본문 바로가기</a><header><a class="brand" href="/aws-sol-arch/">aws-sol-arch</a><nav aria-label="주 메뉴"><a href="/aws-sol-arch/handbook/">주제별 목차</a> · <a href="https://github.com/ains-labs/aws-sol-arch">GitHub</a></nav></header>
+<main id="main"><article><p class="kicker"><a href="/aws-sol-arch/handbook/">핸드북</a> / 1장</p><h1>계정을 만들었다. 운영을 시작해도 될까?</h1><p class="lead">계정 발급과 인계를 구분하고, 세 클라우드에서 같은 기준을 검증한다.</p><details class="toc"><summary>이 장의 목차</summary><nav id="TableOfContents">
+  <ul>
+    <li><a href="#경계부터-그리기">경계부터 그리기</a></li>
+    <li><a href="#통제가-막는-것과-못-막는-것">통제가 막는 것과 못 막는 것</a></li>
+    <li><a href="#인계-기준과-수명주기-런북">인계 기준과 수명주기 런북</a></li>
+    <li><a href="#판단-연습">판단 연습</a></li>
+    <li><a href="#sources">Sources</a></li>
+  </ul>
+</nav></details><p>가상의 제조사 품질팀은 불량률 리포트를 매일 만든다. 개발자가 운영 데이터를 직접 볼 필요는 없다. 계정 수를 정하기 전에 묻자. <strong>개발자의 실수가 닿아서는 안 되는 데이터와 증거는 무엇인가?</strong> 이 사례에서는 개발·운영 워크로드를 분리하고, 운영팀도 지울 수 없는 별도 로그 보관 경계를 둔다.</p>
+<h2 id="경계부터-그리기">경계부터 그리기</h2>
+<p>AWS Organizations는 계정을 관리하고, OU(조직 단위)는 비슷한 제한을 받을 계정을 묶는다. Control Tower는 이 구조 위에 랜딩 존과 통제를 구성하며, Account Factory는 표준 절차로 계정을 공급한다.[1][19] 조직도에 따라 공장별 OU를 만들면 조직 개편이 곧 정책 변경이 된다. 이 사례는 <strong>정책이 다른 이유</strong>에 맞춰 운영·비운영 OU를 나눈다. 관리 계정은 조직 관리만, 보안 도구 계정은 발견 집계, 로그 보관 계정은 증거 보존, 워크로드 계정은 애플리케이션 실행을 맡긴다.</p>
+<table>
+	<thead>
+			<tr>
+					<th>같은 목표</th>
+					<th>AWS</th>
+					<th>Google Cloud</th>
+					<th>Azure</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>정책을 상속할 위치</td>
+					<td>Organizations → OU → 계정</td>
+					<td>조직 → 폴더 → 프로젝트</td>
+					<td>Entra 테넌트 아래 관리 그룹 → 구독 → 리소스 그룹</td>
+			</tr>
+			<tr>
+					<td>새 환경 발급</td>
+					<td>필요한 기준선이 활성화된 등록 OU를 선택해 Account Factory로 발급</td>
+					<td>프로젝트 발급 절차에 폴더·결제·IAM·로그 라우팅 포함</td>
+					<td>구독 발급 절차에서 관리 그룹·RBAC·Policy·연결 설정</td>
+			</tr>
+			<tr>
+					<td>경계를 시험할 곳</td>
+					<td>워크로드 계정의 실행 역할과 중앙 로그 보관 계정</td>
+					<td>프로젝트의 실제 서비스 계정과 중앙 로그 대상</td>
+					<td>구독의 관리 ID와 중앙 로그 대상</td>
+			</tr>
+	</tbody>
+</table>
+<p>GCP 프로젝트와 Azure 구독은 여기서 <strong>발급·운영 단위</strong>를 비교한 것이다. 세 플랫폼의 신원, 과금, 정책 상속이 동일하다는 뜻은 아니다. GCP의 계층·제약과 Azure의 랜딩 존·정책 할당은 각 공급자의 모델로 확인한다.[15][16][4][17]</p>
+<h2 id="통제가-막는-것과-못-막는-것">통제가 막는 것과 못 막는 것</h2>
+<table>
+	<thead>
+			<tr>
+					<th>통제</th>
+					<th>이 사례의 용도</th>
+					<th>착각하기 쉬운 한계 · 확인법</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>서비스 제어 정책(SCP)</td>
+					<td>멤버 계정이 할 수 있는 작업의 상한 설정</td>
+					<td>권한을 부여하지 않는다. 관리 계정과 서비스 연결 역할 등 적용 예외가 있다. 정책이 붙은 OU와 실제 호출 주체를 함께 본다.[2]</td>
+			</tr>
+			<tr>
+					<td>IAM permissions boundary</td>
+					<td>팀이 만든 사용자·역할에 자격 증명 기반 정책이 줄 수 있는 권한 제한</td>
+					<td>boundary 자체는 허가가 아니다. 리소스 기반 정책·세션 주체도 별도로 검토한다.[3]</td>
+			</tr>
+			<tr>
+					<td>GCP Organization Policy / Azure Policy</td>
+					<td>허용 위치·리소스 속성 등 공통 조건 집행</td>
+					<td>IAM/RBAC에서 누가 쓸 수 있는지와 리소스가 어떤 모습이어야 하는지는 별개다. 상속·예외 범위 및 audit/deny 효과를 확인한다.[16][17]</td>
+			</tr>
+			<tr>
+					<td>태그·라벨</td>
+					<td><code>owner</code>, <code>environment</code>, <code>data-class</code>로 비용·발견을 담당 팀에 연결</td>
+					<td>이름·값 표준이 있어도 모든 미태그 자원이 차단되는 것은 아니다. 지원 범위와 생성 경로를 확인하고 인벤토리에서 누락을 찾는다.[20]</td>
+			</tr>
+			<tr>
+					<td>네트워크 분리</td>
+					<td>개발/운영의 VPC·VNet, 라우팅, 방화벽을 분리하고 필요한 흐름만 허용</td>
+					<td>서로 다른 계정도 공유 경로나 피어링으로 연결될 수 있다. 승인한 출발지→목적지와 차단할 경로를 각각 확인한다.</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="인계-기준과-수명주기-런북">인계 기준과 수명주기 런북</h2>
+<p><img src="sequence.svg" alt="계정 발급 결과를 받은 플랫폼 팀이 로그와 권한 경계를 검증한 뒤 인계하거나 보류하는 순서"></p>
+<p><a href="sequence.svg">그림 크게 보기</a> · <a href="sequence.mmd">Mermaid 원본</a></p>
+<ol>
+<li><strong>요청·승인:</strong> 품질팀이 소유자, 비용 책임자, 데이터 등급, 사용 지역, 폐기 조건을 제출한다. 플랫폼 팀이 승인된 OU와 기준선 버전을 기록한다. 소유자가 없으면 발급을 보류한다.</li>
+<li><strong>발급·인계:</strong> 계정 ID가 생겨도 완료가 아니다. 연동 로그인과 비상 접근 담당자, 최소 권한, 로그 보관처에 도착한 시험 이벤트, 탐지 수집 범위와 망 경계를 확인한다. 기록이 없으면 운영 데이터 반입을 보류한다.</li>
+<li><strong>드리프트 복구:</strong> 기준선과 현재 설정이 다르면 변경 이력·유효한 예외·영향받은 계정을 먼저 맞춘다. Control Tower가 식별한 드리프트 유형에 맞춰 OU 재등록이나 계정 업데이트 등 지원되는 복구 경로를 선택한다.[18] 한 계정에서 검증하고 확장한다. 설정 복구 뒤 로그가 다시 도착했는지 확인한다. 수집이 끊겼던 시간대는 소급해서 ‘정상’ 처리하지 않는다.</li>
+<li><strong>폐기:</strong> 소유자가 소비자와 의존성을 확인한 후 신규 작업을 중지한다. 법적 보존·복구 필요성을 확인한다. 보관 계정의 권한과 폐쇄 뒤에도 유지할 키만 사용해 필수 데이터·로그 사본을 복호화하고 복구해 본다. 닫을 계정의 KMS 키가 여전히 필요하면 폐기를 멈춘다. 연결·권한을 회수하고 승인된 절차로 계정을 닫은 뒤 잔여 비용·보관 책임자·자산대장을 대조한다. 보존 대상이 불명확하면 폐기 보류다.</li>
+</ol>
+<h2 id="판단-연습">판단 연습</h2>
+<p>운영 OU에 편입됐고 태그도 정확하다. 그런데 중앙 보관처에는 시험 이벤트가 없다. <strong>인계할 것인가?</strong> 결정과 확신도(낮음·중간·높음)를 적고, 결정을 뒤집을 증거 하나를 적는다.</p>
+<details class="answer"><summary>내 판단을 적은 뒤 해설 보기</summary><div>보류한다. OU 소속과 태그는 정책의 적용 대상이라는 단서이지, 전달 경로의 작동 증거가 아니다. 발생 시각·대상 계정·이벤트 식별자를 보관처 기록과 대조한다. GCP에서 로그 싱크가 생성됐지만 대상에서 이벤트가 보이지 않을 때도 판단은 같다. 처음에 승인했다면 <strong>설정 상태와 관찰 결과</strong>를 혼동한 것이다.</div></details>
+
+<h2 id="sources">Sources</h2>
+<p>[1] <a href="https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html">https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html</a> — What Is AWS Control Tower? - AWS Control Tower
+[2] <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html">https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html</a> — Service control policies (SCPs) - AWS Organizations
+[3] <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html">https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html</a> — Permissions boundaries for IAM entities - AWS Identity and Access Management
+[4] <a href="https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone">https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone</a> — What is an Azure landing zone? - Cloud Adoption Framework | Microsoft Learn
+[15] <a href="https://docs.cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy">https://docs.cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy</a> — About resource hierarchy | Resource Manager | Google Cloud Documentation
+[16] <a href="https://docs.cloud.google.com/organization-policy/overview">https://docs.cloud.google.com/organization-policy/overview</a> — Organization Policy overview | Google Cloud Documentation
+[17] <a href="https://learn.microsoft.com/en-us/azure/governance/policy/overview">https://learn.microsoft.com/en-us/azure/governance/policy/overview</a> — Overview of Azure Policy - Azure Policy | Microsoft Learn
+[18] <a href="https://docs.aws.amazon.com/controltower/latest/userguide/drift.html">https://docs.aws.amazon.com/controltower/latest/userguide/drift.html</a> — Detect and resolve drift in AWS Control Tower - AWS Control Tower
+[19] <a href="https://docs.aws.amazon.com/controltower/latest/userguide/account-factory.html">https://docs.aws.amazon.com/controltower/latest/userguide/account-factory.html</a> — Provision and manage accounts with Account Factory - AWS Control Tower
+[20] <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html">https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html</a> — Tag policies - AWS Organizations</p>
+</article>
+<nav class="paging" aria-label="장 이동"><a href="/aws-sol-arch/handbook/review/">다음 장 · 협력사 연동을 열기 전에 누가 무엇을 승인할까?</a></nav></main><footer>공개 학습용 가상 사례입니다. 현대·메가존의 정책이나 운영 실적이 아닙니다.</footer></body></html>

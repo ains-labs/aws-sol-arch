@@ -1,0 +1,4 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{ .Title }} | {{ site.Title }}</title><link rel="stylesheet" href="{{ "site.css" | relURL }}"></head>
+<body><a class="skip" href="#main">본문 바로가기</a><header><a class="brand" href="{{ site.Home.RelPermalink }}">aws-sol-arch</a><nav aria-label="주 메뉴"><a href="{{ with site.GetPage "/handbook" }}{{ .RelPermalink }}{{ end }}">주제별 목차</a> · <a href="https://github.com/ains-labs/aws-sol-arch">GitHub</a></nav></header>
+<main id="main">{{ block "main" . }}{{ end }}</main><footer>공개 학습용 가상 사례입니다. 현대·메가존의 정책이나 운영 실적이 아닙니다.</footer></body></html>

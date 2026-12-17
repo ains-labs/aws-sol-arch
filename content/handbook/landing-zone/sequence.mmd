@@ -1,0 +1,17 @@
+sequenceDiagram
+    accTitle: 계정 발급과 인계
+    accDescr: 워크로드 팀이 계정을 요청하면 플랫폼 팀이 기준을 적용하고 보안 운영팀이 로그 도착을 확인한 뒤 계정을 인계한다.
+    participant W as 워크로드 팀
+    participant P as 플랫폼 팀
+    participant F as Account Factory
+    participant S as 보안 운영팀
+    W->>P: 소유자·데이터 등급·환경 제출
+    P->>F: 기준선이 활성화된 등록 OU 선택
+    F-->>P: 계정 발급 결과
+    P->>S: 권한·망 경계·로그 검증 요청
+    alt 로그 도착과 접근 경계 확인
+        S-->>P: 증거와 인계 승인
+        P-->>W: 제한된 운영 권한 인계
+    else 수집 또는 통제 누락
+        S-->>P: 인계 보류 및 재검사
+    end

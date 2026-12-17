@@ -1,0 +1,14 @@
+sequenceDiagram
+    accTitle: 월간 의사결정과 표준 개선
+    accDescr: 운영팀이 증거를 올리면 CCoE가 기술 판단을 정리한다. 고객은 사업 위험을 결정하고 서비스 제공사는 실행 책임을 배정한다.
+    participant M as 운영 엔지니어
+    participant C as CCoE 리드
+    participant H as 고객 위험 소유자
+    participant L as 서비스 제공 리더
+    M->>C: 재검사 결과·미수집 범위
+    C->>H: 영향·선택지·결정 시한
+    H-->>C: 변경 창과 보류 조건 결정
+    C->>L: 필요한 인력과 검증 일정
+    L-->>M: 담당자·검증자 배정
+    M->>C: 검증 결과와 런북 개정안
+    C-->>M: 표준 게시·다음 독립 수행 확인

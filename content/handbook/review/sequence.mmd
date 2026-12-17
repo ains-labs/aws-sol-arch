@@ -1,0 +1,16 @@
+sequenceDiagram
+    accTitle: 설계 검토와 위험 수용
+    accDescr: 설계자는 증거를 제출하고 리뷰어는 기술 적합성을 판단한다. 예외일 때는 위임된 위험 소유자가 만료일을 정해 수용하거나 반려한다.
+    participant W as 품질팀
+    participant A as 보안 아키텍트
+    participant O as 위험 소유자
+    W->>A: 변경 전후 흐름과 검증 자료
+    A-->>W: 기준 미달 및 대안 통지
+    W->>A: 보완 통제 증거·해소 기한
+    A->>O: 잔여 위험과 기술 의견
+    alt 기한부 수용
+        O-->>W: 범위·만료·철회 조건 명시
+        W->>A: 기한 전 재검토 증거 제출
+    else 수용 불가
+        O-->>W: 변경 보류 및 재설계
+    end

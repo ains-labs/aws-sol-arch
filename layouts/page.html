@@ -1,0 +1,2 @@
+{{ define "main" }}<article><p class="kicker"><a href="{{ .Parent.RelPermalink }}">핸드북</a> / {{ .Weight }}장</p><h1>{{ .Title }}</h1><p class="lead">{{ .Description }}</p><details class="toc"><summary>이 장의 목차</summary>{{ .TableOfContents }}</details>{{ .Content }}</article>
+<nav class="paging" aria-label="장 이동">{{ with .NextInSection }}<a href="{{ .RelPermalink }}">이전 장 · {{ .Title }}</a>{{ end }}{{ with .PrevInSection }}<a href="{{ .RelPermalink }}">다음 장 · {{ .Title }}</a>{{ else }}<a href="{{ .Parent.RelPermalink }}">주제별 목차로 돌아가기</a>{{ end }}</nav>{{ end }}

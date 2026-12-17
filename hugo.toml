@@ -1,0 +1,10 @@
+baseURL = 'https://ains-labs.github.io/aws-sol-arch/'
+title = '클라우드 보안 아키텍트 핸드북'
+defaultContentLanguage = 'ko'
+locale = 'ko-KR'
+publishDir = 'docs'
+disableKinds = ['taxonomy', 'term', 'RSS', 'sitemap', 'robotsTXT']
+[markup.tableOfContents]
+  ordered = false
+  startLevel = 2
+  endLevel = 2

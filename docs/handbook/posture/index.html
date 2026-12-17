@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>대시보드에서 사라진 취약점은 닫아도 될까? | 클라우드 보안 아키텍트 핸드북</title><link rel="stylesheet" href="/aws-sol-arch/site.css"></head>
+<body><a class="skip" href="#main">본문 바로가기</a><header><a class="brand" href="/aws-sol-arch/">aws-sol-arch</a><nav aria-label="주 메뉴"><a href="/aws-sol-arch/handbook/">주제별 목차</a> · <a href="https://github.com/ains-labs/aws-sol-arch">GitHub</a></nav></header>
+<main id="main"><article><p class="kicker"><a href="/aws-sol-arch/handbook/">핸드북</a> / 3장</p><h1>대시보드에서 사라진 취약점은 닫아도 될까?</h1><p class="lead">관측 범위, 수정 기한, 재검사와 감사 증거를 연결해 ‘0건’의 의미를 판단한다.</p><details class="toc"><summary>이 장의 목차</summary><nav id="TableOfContents">
+  <ul>
+    <li><a href="#서로-다른-신호를-한-건처럼-세지-않기">서로 다른 신호를 한 건처럼 세지 않기</a></li>
+    <li><a href="#sla-시간과-종료-조건을-같이-약속한다">SLA: 시간과 종료 조건을 같이 약속한다</a></li>
+    <li><a href="#규정의-문장을-증거로-바꾸기">규정의 문장을 증거로 바꾸기</a></li>
+    <li><a href="#판단-연습">판단 연습</a></li>
+    <li><a href="#sources">Sources</a></li>
+  </ul>
+</nav></details><p>협력사 요약 서비스가 운영에 들어갔다. 배치 이미지에서 취약한 패키지가 발견됐고 팀은 새 이미지를 만들었다. 다음 날 대시보드에서 경보가 사라졌다. <strong>수정됐는지, 관측을 멈췄는지, 더 이상 사용하지 않는 자산인지</strong>를 구분하지 못하면 완료로 보고할 수 없다.</p>
+<h2 id="서로-다른-신호를-한-건처럼-세지-않기">서로 다른 신호를 한 건처럼 세지 않기</h2>
+<table>
+	<thead>
+			<tr>
+					<th>신호원</th>
+					<th>무엇을 알려 주나</th>
+					<th>이 신호만으로 말할 수 없는 것</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>AWS Security Hub / Security Hub CSPM</td>
+					<td>보안 점검과 연동된 발견을 모아 여러 계정의 상태를 비교한다.[8]</td>
+					<td>미등록 계정까지 정상이라는 결론</td>
+			</tr>
+			<tr>
+					<td>Amazon GuardDuty</td>
+					<td>데이터 소스에서 의심스러운 활동을 탐지한다.[9]</td>
+					<td>패키지 수정 여부. 위협 신호면 일반 패치 대기열이 아니라 사고 대응 판단도 필요</td>
+			</tr>
+			<tr>
+					<td>Amazon Inspector</td>
+					<td>지원 대상의 소프트웨어 취약점 등을 검사한다.[10]</td>
+					<td>새 이미지가 실제 실행 중인 모든 워크로드에 배포됐다는 사실</td>
+			</tr>
+			<tr>
+					<td>AWS Config</td>
+					<td>구성 이력과 규칙 평가로 자원이 기준을 벗어났는지 본다.[11]</td>
+					<td>모든 데이터 접근 또는 런타임 행위</td>
+			</tr>
+			<tr>
+					<td>Google Security Command Center</td>
+					<td>사용 중인 등급과 활성 소스에 따라 구성·취약점·위협 관련 발견을 모은다.[12]</td>
+					<td>모든 프로젝트와 대상 서비스가 수집 범위에 들어왔다는 보장</td>
+			</tr>
+			<tr>
+					<td>Microsoft Defender for Cloud</td>
+					<td>연결된 구독·환경에서 보안 권장 사항과 활성 플랜의 보호 신호를 본다.[13]</td>
+					<td>권장 사항이 사라졌다는 이유만으로 전체 조직이 인증됐다는 결론</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>분모를 먼저 고정한다.</strong> 조직 인벤토리에서 계정·프로젝트·구독, 사용 리전, 대상 자산을 열거한다. 위임된 관리자나 집계 범위, 플랜과 센서 상태, 마지막 성공 시각을 대조한다. <code>관측 정상 / 미등록 / 수집 지연 / 근거 있는 적용 제외</code>를 따로 센다. Inspector 원본과 Security Hub로 전달된 동일 발견은 원본 ID·자산·약점으로 연결해 이중 집계하지 않는다. 서로 다른 버전과 자산까지 한 건으로 뭉개지 않는다.</p>
+<h2 id="sla-시간과-종료-조건을-같이-약속한다">SLA: 시간과 종료 조건을 같이 약속한다</h2>
+<p>아래는 <strong>교육용 달력 시간 예시</strong>이며 실제 고객 SLA가 아니다. 최초 유효 탐지 시각에서 시계를 시작한다. 이관·재오픈·대시보드 억제는 시작 시각을 재설정하지 않는다. 신규 자산의 별도 발견은 따로 기록한다.</p>
+<table>
+	<thead>
+			<tr>
+					<th>위험</th>
+					<th style="text-align: right">분류·담당 지정</th>
+					<th style="text-align: right">재검증까지의 목표</th>
+					<th>기한을 지키기 어려울 때</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>긴급: 외부 노출·중요 데이터 등 즉시 완화가 필요한 경우</td>
+					<td style="text-align: right">4시간</td>
+					<td style="text-align: right">72시간</td>
+					<td>즉시 노출 축소, 당직·서비스 소유자 에스컬레이션</td>
+			</tr>
+			<tr>
+					<td>높음</td>
+					<td style="text-align: right">1일</td>
+					<td style="text-align: right">7일</td>
+					<td>기한 전 변경 창 확보 또는 기한부 위험 수용 심사</td>
+			</tr>
+			<tr>
+					<td>중간 / 낮음</td>
+					<td style="text-align: right">3일 / 5일</td>
+					<td style="text-align: right">30일 / 90일</td>
+					<td>정기 배포에 편성, 미준수는 만료일과 함께 보고</td>
+			</tr>
+	</tbody>
+</table>
+<p>같은 패키지라도 외부 노출, 데이터 민감도, 사용 중인 코드 여부와 보완 통제에 따라 우선순위는 달라진다. <strong>완화</strong>는 노출 감소, <strong>해결</strong>은 수정 후 재검증, <strong>예외</strong>는 해소되지 않은 위험의 기한부 수용이다. 예외가 유효해도 ‘수정 완료’ 분자에 넣지 않는다.</p>
+<p><img src="sequence.svg" alt="탐지 결과에 소유자와 기한을 붙이고 실제 배포 대상의 재검사 결과가 일치할 때만 닫는 순서"></p>
+<p><a href="sequence.svg">그림 크게 보기</a> · <a href="sequence.mmd">Mermaid 원본</a></p>
+<p><strong>발견 기록 F-07 (가상):</strong> 월요일 09:00 UTC 최초 탐지, 높음, 품질팀 배정 → 화요일 수정 이미지 생성 → 수요일 배포 목록에서 이전 버전 1개 확인 → 열린 상태 유지 → 교체 후 이전 버전이 모두 내려갔는지 확인한다. 실제 실행 이미지와 같은 식별자로 재검사가 성공하고 <strong>해당 취약점이 해소됐다는 결과</strong>를 확인해야 종결한다. 자산을 폐기했다면 검사 ‘미발견’ 대신 폐기 승인·인벤토리 제거·재배포 방지 근거를 붙인다. 재발하면 원기록을 연결해 반복 원인을 추적한다.</p>
+<h2 id="규정의-문장을-증거로-바꾸기">규정의 문장을 증거로 바꾸기</h2>
+<p>고객의 승인된 프레임워크 <strong>이름·버전·적용 범위</strong>를 먼저 받는다. 아래는 NIST SP 800-53 Rev. 5를 활용한 교습용 교차표이며 고객이 이를 채택했다는 뜻이 아니다.[14] 조항 매핑은 통제 소유자와 감사 담당자가 검토한다. 규칙 하나가 통과해도 조항 전체를 충족했다는 증명이 되지는 않는다.</p>
+<table>
+	<thead>
+			<tr>
+					<th>요구사항 예시</th>
+					<th>운영 통제·소유자</th>
+					<th>감사자가 다시 확인할 증거</th>
+					<th>남는 공백</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>SI-2 결함 개선</td>
+					<td>품질팀이 기한 안에 수정, 운영팀이 재검증</td>
+					<td>F-07 최초 탐지, 기한, 배포 버전, 재검사 성공 시각·대상·해당 취약점 해소 결과, 검증자</td>
+					<td>검사 제외 자산은 별도 명세와 담당자 필요</td>
+			</tr>
+			<tr>
+					<td>AU-6 감사 기록 검토·분석·보고</td>
+					<td>보안 운영팀이 접근 로그를 검토하고 이상 건을 분류</td>
+					<td>대상 기간, 수집 상태, 검토 기록, 후속 티켓과 보고 승인</td>
+					<td>수집 기록만 있고 사람 또는 자동 검토 결과가 없으면 미입증</td>
+			</tr>
+	</tbody>
+</table>
+<p>증거 묶음에는 통제 ID, 대상·기간·시간대, 원천, 수집자, 재현할 조회 조건, 검토자, 접근 제한·보존 기한을 남긴다. 원본은 권한을 제한한 저장소에 두고 외부 보고에는 참조 번호와 집계만 싣는다. 정책이 존재한다는 <strong>설계 증거</strong>와 그 기간 실제 작동했다는 <strong>운영 증거</strong>를 분리한다.</p>
+<h2 id="판단-연습">판단 연습</h2>
+<p>어제 발견 1건, 오늘 0건이다. 마지막 성공 검사는 어제이고 오늘 센서는 미수집이다. 월간 보고에 어떤 숫자와 문장을 넣겠는가? 답을 적고, 오늘 검사가 성공했더라도 더 확인할 조건을 하나 적는다.</p>
+<details class="answer"><summary>내 판단을 적은 뒤 해설 보기</summary><div>‘해결 1건’이 아니라 ‘이전 발견 1건은 미검증, 현재 상태 미수집’으로 쓴다. 관측 범위 분모에는 남겨 둔다. 새 검사라도 <strong>수정한 자산·버전·배포 범위</strong>와 일치하고 해당 취약점의 해소 결과도 있어야 한다. 처음에 경보 수만 비교했다면 내 결론을 지탱한 것은 수정 증거가 아니라 화면의 공백이었다.</div></details>
+
+<h2 id="sources">Sources</h2>
+<p>[8] <a href="https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html">https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html</a> — Introduction to AWS Security Hub CSPM - AWS Security Hub
+[9] <a href="https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html">https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html</a> — What is Amazon GuardDuty? - Amazon GuardDuty
+[10] <a href="https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html">https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html</a> — What is Amazon Inspector? - Amazon Inspector
+[11] <a href="https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html">https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html</a> — What Is AWS Config? - AWS Config
+[12] <a href="https://docs.cloud.google.com/security-command-center/docs/security-command-center-overview">https://docs.cloud.google.com/security-command-center/docs/security-command-center-overview</a> — Security Command Center overview | Google Cloud Documentation
+[13] <a href="https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-cloud-introduction">https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-cloud-introduction</a> — Microsoft Defender for Cloud Overview - Microsoft Defender for Cloud | Microsoft Learn
+[14] <a href="https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final">https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final</a> — SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations | CSRC</p>
+</article>
+<nav class="paging" aria-label="장 이동"><a href="/aws-sol-arch/handbook/review/">이전 장 · 협력사 연동을 열기 전에 누가 무엇을 승인할까?</a><a href="/aws-sol-arch/handbook/ccoe/">다음 장 · 같은 위험을 고객과 운영 리더에게 어떻게 보고할까?</a></nav></main><footer>공개 학습용 가상 사례입니다. 현대·메가존의 정책이나 운영 실적이 아닙니다.</footer></body></html>

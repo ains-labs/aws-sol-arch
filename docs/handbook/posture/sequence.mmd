@@ -1,0 +1,15 @@
+sequenceDiagram
+    accTitle: 발견부터 재검증까지
+    accDescr: 운영팀은 발견을 자산과 연결하고 소유자가 수정한 뒤 같은 배포 대상을 재검사한다. 검사 공백은 종결이 아니다.
+    participant D as 탐지 서비스
+    participant M as 보안 운영팀
+    participant W as 품질팀
+    D->>M: 자산·발견 ID·최초 탐지 시각
+    M->>W: 노출도·등급·기한과 담당자
+    W-->>M: 수정 버전·배포 범위
+    M->>D: 같은 자산의 최신 검사 확인
+    alt 수정 버전이며 발견 해소
+        D-->>M: 증거 연결 후 종결 가능
+    else 미수집 또는 계속 관측
+        D-->>M: 열린 상태로 재배정
+    end

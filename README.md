@@ -1,0 +1,26 @@
+# aws-sol-arch · 클라우드 보안 아키텍트 핸드북
+
+**[한국어 핸드북 읽기](https://ains-labs.github.io/aws-sol-arch/)** · [주제별 목차](https://ains-labs.github.io/aws-sol-arch/handbook/)
+
+가상의 제조사 품질팀이 협력사에 불량률 리포트를 제공한다. 네 번의 결정을 따라가며 AWS를 중심으로 GCP·Azure의 통제 목표와 증거를 비교한다. 해설을 읽기 전에 **결정 / 확신도 / 결정을 뒤집을 증거**를 적어 본다.
+
+| 장 | 결정 | 원고 |
+|---|---|---|
+| 1 | 계정을 발급한 뒤 어떤 증거가 있어야 인계할까? | [랜딩 존](content/handbook/landing-zone/index.md) |
+| 2 | 외부 연동의 잔여 위험은 누가 수용할까? | [설계 리뷰와 예외](content/handbook/review/index.md) |
+| 3 | 패치 배포와 취약점 종결은 어떻게 다른가? | [취약점과 감사 증거](content/handbook/posture/index.md) |
+| 4 | 같은 사실로 고객과 운영 리더에게 어떤 결정을 요청할까? | [CCoE 운영과 멘토링](content/handbook/ccoe/index.md) |
+
+## 읽고 고치기
+
+Hugo **0.170.0**에서 검증한 독립 정적 사이트다. `ains-docs`의 포털 → 목차 → 문서 방식을 따르되 기존 포털이나 클라우드 환경과 연결하지 않는다.
+
+```sh
+hugo server       # 터미널에 표시되는 로컬 URL로 열기
+hugo              # Pages 게시 디렉터리 docs/ 생성
+python3 tests/check_site.py
+```
+
+각 장의 `index.md`, `sequence.mmd`(Mermaid 시퀀스 원본), `sequence.svg`(정적 그림)는 같은 폴더에 있다. 그림을 바꾸면 Mermaid 11.12.2 호환 렌더러에서 SVG도 다시 내보낸다. 독자 브라우저에는 Mermaid나 외부 스크립트가 필요 없다. 게시 시 원고와 빌드 결과 `docs/`를 함께 커밋한다. GitHub Pages 소스는 `main:/docs`다.
+
+**공개 범위:** 현대·메가존은 가상 보고의 독자 역할로만 등장한다. 본문은 두 회사의 정책·감사 결과·계약 SLA·실제 구성을 기술하지 않는다. 예시를 실무에 적용하려면 해당 고객의 통제 범위, 위험 수용권자와 기한을 다시 확인한다.
