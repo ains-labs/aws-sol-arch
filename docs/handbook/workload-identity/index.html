@@ -8,6 +8,12 @@
 <a class="back-link" href="/aws-sol-arch/topics/review/">← 보안 아키텍처 리뷰 문서 목록</a>
 <header class="article-header"><p class="eyebrow">AWS SOLUTION ARCHITECTURE</p><h1>개발자가 퇴사해도 월말 집계는 계속 돌아갈까?</h1><p class="article-description">사람 계정과 자동 작업의 신원을 분리합니다.</p><p class="small-note"><span class="state"><a href="/aws-sol-arch/topics/review/#r1">R1 · 사람과 작업의 신원</a></span></p></header>
 <div class="article-content"><p>GCP 월말 집계는 담당 개발자가 자리를 비워도 실행돼야 합니다. 이 가상 설계에서 개발자가 자기 계정으로 시험했을 때는 보고서가 만들어졌습니다.</p>
+<h2 id="배포한-사람과-실행한-신원-구분하기">배포한 사람과 실행한 신원 구분하기</h2>
+<ul>
+<li><strong>작업 설정:</strong> 예를 들어 Cloud Run 작업에 월말 집계용 서비스 계정을 실행 신원으로 지정합니다. 개발자가 배포할 수 있다는 사실과 실행 중인 작업이 저장소를 읽을 수 있다는 사실은 다릅니다.[39]</li>
+<li><strong>요청이 흐르는 길:</strong> 스케줄러가 작업을 시작하면 작업이 자기 실행 신원으로 합성 입력을 읽고 결과 위치에 씁니다. 다른 팀의 원본은 이 신원에 허용하지 않습니다.</li>
+<li><strong>대조할 곳:</strong> 시험 실행 번호를 기준으로 작업 설정의 서비스 계정, 저장소 접근 기록의 호출 주체, 생성된 결과 객체를 맞춥니다. 개발자 노트북에서 결과 파일을 만든 기록은 이 대조에 넣지 않습니다.</li>
+</ul>
 <h2 id="판단에-쓸-기록">판단에 쓸 기록</h2>
 <ul>
 <li><strong>실행 기록:</strong> 보고서를 쓴 주체는 개발자 개인 계정입니다.</li>
@@ -31,13 +37,17 @@
 
 <p><img src="sequence.svg" alt="시험 성공과 실제 호출 신원을 구분해 개인 계정 의존성을 판단하는 순서"></p>
 <p><a href="sequence.svg">그림 크게 보기</a> · <a href="sequence.mmd">Mermaid 원본</a> · <a href="../review/">기본편: 보안 아키텍처 리뷰</a></p>
+<h2 id="sources">Sources</h2>
+<p>[39] <a href="https://cloud.google.com/run/docs/securing/service-identity">https://cloud.google.com/run/docs/securing/service-identity</a> — Introduction to service identity | Cloud Run | Google Cloud Documentation</p>
 </div>
 <nav class="pager-nav" aria-label="장 이동"><a href="/aws-sol-arch/handbook/retention-release/">← 이전 장 · 보관 기한이 끝난 폐기 계정의 마지막 사본도 지울까?</a><a href="/aws-sol-arch/handbook/outbound-destination/">다음 장 · 출고 프로그램에 인터넷 전체 접근이 필요할까? →</a><a href="/aws-sol-arch/handbook/">전체 목차</a></nav></article>
 <aside class="article-sidebar"><details open><summary>이 글의 순서</summary><nav id="TableOfContents">
   <ul>
+    <li><a href="#배포한-사람과-실행한-신원-구분하기">배포한 사람과 실행한 신원 구분하기</a></li>
     <li><a href="#판단에-쓸-기록">판단에 쓸 기록</a></li>
     <li><a href="#내-판단">내 판단</a></li>
     <li><a href="#조건을-하나-바꾼다면">조건을 하나 바꾼다면?</a></li>
+    <li><a href="#sources">Sources</a></li>
   </ul>
 </nav></details></aside></div></main>
 <footer class="site-footer wrap"><p>가상 사례이며 현대·메가존의 정책이나 운영 실적이 아닙니다.</p><p class="mono">HUGO / STATIC SITE · <a href="https://github.com/ains-labs/aws-sol-arch">문서 원본</a></p></footer></body></html>

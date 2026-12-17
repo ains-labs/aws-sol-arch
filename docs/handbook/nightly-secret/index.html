@@ -8,6 +8,12 @@
 <a class="back-link" href="/aws-sol-arch/topics/review/">← 보안 아키텍처 리뷰 문서 목록</a>
 <header class="article-header"><p class="eyebrow">AWS SOLUTION ARCHITECTURE</p><h1>낮 보고서가 열리면 이전 비밀번호를 꺼도 될까?</h1><p class="article-description">야간 배치의 비밀번호 교체 · 웹 화면만 보고 기존 비밀번호를 바로 폐기해도 될까요?</p><p class="small-note"><span class="state"><a href="/aws-sol-arch/topics/review/#r1">R1 · 사람과 작업의 신원</a></span></p></header>
 <div class="article-content"><p>품질팀은 보고서 데이터베이스에 접속하는 비밀번호를 교체하고 있습니다. 가상 연습에서 두 자격 증명을 잠깐 함께 쓸 수 있고, 유출 징후는 없습니다. 낮에 쓰는 웹 화면은 새 값으로 잘 열립니다.</p>
+<h2 id="비밀번호-저장소에서-db-연결까지">비밀번호 저장소에서 DB 연결까지</h2>
+<ul>
+<li><strong>값을 바꾸는 곳:</strong> 저장소에 새 버전을 올리는 일과 DB가 새 자격 증명을 받아들이게 하는 일은 별개입니다. 이 연습에서는 두 값이 잠시 유효합니다. 일반적인 단일 비밀번호 교체에서도 그렇다고 가정하지 않습니다.</li>
+<li><strong>어느 값을 읽는가:</strong> 웹 프로세스와 23시 배치는 각자 설정한 비밀 참조를 읽습니다. 이미 열어 둔 DB 연결은 다시 인증하지 않을 수 있으므로, 담당자는 두 실행 경로에서 <strong>새 연결</strong>을 열어 합성 자료를 조회합니다.</li>
+<li><strong>남길 기록:</strong> 사용처별로 실행 번호·비밀 버전 식별자·DB 인증 결과를 한 줄에 적습니다. 버전을 조회한 기록만 있고 새 연결 기록이 없으면 그 사용처는 미확인입니다. 비밀번호 원문은 남기지 않습니다.</li>
+</ul>
 <h2 id="판단에-쓸-기록">판단에 쓸 기록</h2>
 <ul>
 <li><strong>사용처 목록:</strong> 웹 서비스와 밤 11시 집계 작업이 서로 다른 설정에서 비밀번호를 가져옵니다.</li>
@@ -37,6 +43,7 @@
 <nav class="pager-nav" aria-label="장 이동"><a href="/aws-sol-arch/handbook/log-gap/">← 이전 장 · 로그 전달 설정을 되돌렸습니다. 언제 복구 완료로 표시할까요?</a><a href="/aws-sol-arch/handbook/restore-key/">다음 장 · 백업 성공 표시만으로 복구 설계를 승인할까? →</a><a href="/aws-sol-arch/handbook/">전체 목차</a></nav></article>
 <aside class="article-sidebar"><details open><summary>이 글의 순서</summary><nav id="TableOfContents">
   <ul>
+    <li><a href="#비밀번호-저장소에서-db-연결까지">비밀번호 저장소에서 DB 연결까지</a></li>
     <li><a href="#판단에-쓸-기록">판단에 쓸 기록</a></li>
     <li><a href="#내-판단">내 판단</a></li>
     <li><a href="#조건을-하나-바꾼다면">조건을 하나 바꾼다면?</a></li>

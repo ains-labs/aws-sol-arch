@@ -8,6 +8,12 @@
 <a class="back-link" href="/aws-sol-arch/topics/posture/">← 취약점·컴플라이언스 문서 목록</a>
 <header class="article-header"><p class="eyebrow">AWS SOLUTION ARCHITECTURE</p><h1>표본 5건이 모두 맞으면 변경 50건 모두 통과일까?</h1><p class="article-description">표본 검사 결과와 전체 통제에 대한 주장의 범위를 구분합니다.</p><p class="small-note"><span class="state"><a href="/aws-sol-arch/topics/posture/#p4">P4 · 통제 입증과 감사 보고</a></span></p></header>
 <div class="article-content"><p>가상 감사 담당자는 지난달 운영 변경에 사전 승인이 있었는지 묻습니다. 팀이 제출한 표본은 변경 서비스에서 뽑은 5건입니다. 다섯 건 모두 배포 전 승인 시각이 있습니다.</p>
+<h2 id="변경-번호를-기준으로-표본과-모집단-맞추기">변경 번호를 기준으로 표본과 모집단 맞추기</h2>
+<ul>
+<li><strong>전체 목록:</strong> 감사 기간의 변경 대장을 고정하고 각 변경 번호에 ‘일반’ 또는 ‘긴급’을 붙입니다. 두 유형은 요구되는 승인 절차가 달라 같은 열로 채점하지 않습니다.</li>
+<li><strong>한 건을 확인하는 법:</strong> 선정한 일반 변경 번호로 승인 기록과 배포 기록을 각각 찾아 같은 대상인지, 승인자가 적절한지, 승인 시각이 배포보다 앞서는지 봅니다. 사후 결재만 있다면 사전 승인의 근거가 아닙니다.</li>
+<li><strong>분모 유지:</strong> 변경 한 건에 증빙 두 개가 붙어도 확인한 변경은 한 건입니다. 보고서에는 전체 대상 수, 확인한 고유 변경 수, 확인하지 않은 유형을 따로 적습니다.</li>
+</ul>
 <h2 id="판단에-쓸-기록">판단에 쓸 기록</h2>
 <ul>
 <li><strong>전체 대장:</strong> 지난달 변경은 50건입니다. 긴급 변경 8건에는 별도 승인 절차가 적용됩니다.</li>
@@ -35,6 +41,7 @@
 <nav class="pager-nav" aria-label="장 이동"><a href="/aws-sol-arch/handbook/image-recheck/">← 이전 장 · 새 이미지는 깨끗한데 구버전 한 대가 남았다면?</a><a href="/aws-sol-arch/handbook/runbook-revision/">다음 장 · 당직자가 같은 경보를 다르게 처리했다면 런북을 바꿀까? →</a><a href="/aws-sol-arch/handbook/">전체 목차</a></nav></article>
 <aside class="article-sidebar"><details open><summary>이 글의 순서</summary><nav id="TableOfContents">
   <ul>
+    <li><a href="#변경-번호를-기준으로-표본과-모집단-맞추기">변경 번호를 기준으로 표본과 모집단 맞추기</a></li>
     <li><a href="#판단에-쓸-기록">판단에 쓸 기록</a></li>
     <li><a href="#내-판단">내 판단</a></li>
     <li><a href="#조건을-하나-바꾼다면">조건을 하나 바꾼다면?</a></li>

@@ -28,6 +28,18 @@ description: "관측 범위, 수정 기한, 재검사와 감사 증거를 연결
 - **수집 상태 확인하기:** 위임 관리자와 집계 범위, 사용 중인 플랜, 센서 상태, 마지막 수집 성공 시각을 대조합니다. 정상 수집, 미등록, 수집 지연, 사유가 확인된 적용 제외를 따로 셉니다.
 - **같은 발견 한 번만 세기:** Inspector 원본과 Security Hub의 사본은 원본 ID, 자산, 취약점이 같은지 확인합니다. 같은 경보의 사본은 한 건이지만, 다른 자산이나 버전에서 나온 발견까지 합치지는 않습니다.
 
+### 원본 신호가 운영 티켓이 되는 과정
+
+가상 품질 서버 한 대에서 ‘취약한 패키지’, ‘평소와 다른 로그인’, ‘구성 규칙 미준수’가 함께 보인다고 해 보겠습니다. **서버 ID가 같아도 확인할 사실은 세 가지**입니다.
+
+| 원본 → 담당자 | 담당자가 하는 일 | 어느 기록으로 판정하나? |
+|---|---|---|
+| Inspector 발견 → 패치 담당 | 계정·리전·자산·패키지·발견 번호를 기록하고 같은 발견의 Security Hub 전달본을 연결합니다.[35][36] | 조치 후 실행 버전과 같은 대상을 검사한 기록입니다. 전달본을 숨기거나 티켓 담당자를 바꾼 기록은 쓰지 않습니다. |
+| GuardDuty 발견 → 보안 당직 | 원본에서 발견 유형, 대상, 관찰 시각을 확인하고 해당 유형에 제공된 세부 정보로 당시 접근 기록을 찾습니다.[42] | 승인된 정비 건과 실제 신원·시각이 일치하는지, 다른 설명이나 추가 조사가 필요한지 기록합니다. 패치 완료로 이 조사를 닫지 않습니다. |
+| Config 규칙 평가 → 구성 소유자 | 평가가 가리키는 리소스와 규칙을 찾고 실제 설정값을 기대값과 비교합니다. 변경 뒤 같은 범위의 재평가를 확인합니다.[41] | 해당 규칙의 준수 여부입니다. 통과해도 계정 전체가 안전하다거나 분기 내내 그 설정이었다는 증거는 아닙니다. |
+
+**아무 신호도 없는 경우가 별도로 필요합니다.** 위임 관리자는 자산 대장에 있는 계정·리전을 기준으로 검사 대상과 수집 상태를 대조합니다. AWS에서는 Inspector의 계정·자원별 커버리지를 보고, GCP와 Azure에서는 각각 SCC 발견 소스와 Defender 플랜·대상 범위를 확인합니다.[43][12][13] 미수집 한 곳을 ‘발견 0건’인 곳에 섞지 않습니다. [계정·리전 점검률 계산](../region-inventory/)
+
 ## SLA: 시간과 종료 조건을 같이 약속한다
 
 기한은 취약점을 처음 확인한 시각부터 달력 시간으로 계산합니다. 담당 팀을 바꾸거나, 티켓을 다시 열거나, 대시보드에서 경보를 숨겨도 기한은 처음부터 다시 세지 않습니다. 새 자산에서 발견한 취약점은 별도로 기록합니다. 아래 기한은 교육용 예시이며 실제 고객 SLA가 아닙니다.
@@ -44,7 +56,7 @@ description: "관측 범위, 수정 기한, 재검사와 감사 증거를 연결
 - **해결:** 수정한 뒤 다시 검사해 해당 취약점이 해소됐음을 확인했습니다.
 - **예외:** 남은 위험을 정해진 기간만 받아들였습니다. 예외가 유효해도 ‘수정 완료’ 건수에는 넣지 않습니다.
 
-![탐지 결과에 소유자와 기한을 붙이고 실제 배포 대상의 재검사 결과가 일치할 때만 닫는 순서](sequence.svg)
+![Inspector 원본 발견과 집계 사본을 연결하고 실제 배포 이미지의 재검증 결과로 F-07을 닫는 순서](sequence.svg)
 
 [그림 크게 보기](sequence.svg) · [Mermaid 원본](sequence.mmd)
 
@@ -103,3 +115,6 @@ description: "관측 범위, 수정 기한, 재검사와 감사 증거를 연결
 [34] https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_Container.html — Container - Amazon Elastic Container Service
 [35] https://docs.aws.amazon.com/inspector/v2/APIReference/API_AwsEcrContainerImageDetails.html — AwsEcrContainerImageDetails - Inspector
 [36] https://docs.aws.amazon.com/inspector/latest/user/securityhub-integration.html — Amazon Inspector integration with AWS Security Hub CSPM - Amazon Inspector
+[41] https://docs.aws.amazon.com/config/latest/developerguide/evaluate-config-rules.html — Components of an AWS Config Rule - AWS Config
+[42] https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_findings-summary.html — Finding details - Amazon GuardDuty
+[43] https://docs.aws.amazon.com/inspector/latest/user/assessing-coverage.html — Assessing Amazon Inspector coverage of your AWS environment - Amazon Inspector

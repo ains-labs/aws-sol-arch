@@ -8,6 +8,12 @@
 <a class="back-link" href="/aws-sol-arch/topics/posture/">← 취약점·컴플라이언스 문서 목록</a>
 <header class="article-header"><p class="eyebrow">AWS SOLUTION ARCHITECTURE</p><h1>같은 서버의 이상 로그인과 패키지 경보, 한 티켓으로 닫을까?</h1><p class="article-description">이상 로그인과 패치 분리 · 패치 티켓에 두 경보를 합치고 배포만 기다려도 될까요?</p><p class="small-note"><span class="state"><a href="/aws-sol-arch/topics/posture/#p2">P2 · 발견의 분류와 우선순위</a></span></p></header>
 <div class="article-content"><p>가상 보안 당직자가 AWS 품질 서버에서 알림 두 건을 받았습니다. 하나는 Inspector가 찾은 취약한 패키지이고, 다른 하나는 GuardDuty가 알린 평소와 다른 로그인 활동입니다. 운영팀은 패치를 이미 예약해 두었습니다.</p>
+<h2 id="한-서버에서-나온-두-알림을-다른-증거로-닫기">한 서버에서 나온 두 알림을 다른 증거로 닫기</h2>
+<ul>
+<li><strong>취약점 담당:</strong> 패치 티켓에는 Inspector 발견 번호, 서버 ID, 문제가 된 패키지와 버전을 넣습니다. 배포 후 같은 서버의 검사 결과가 새 버전과 일치해야 수정 여부를 판단할 수 있습니다.</li>
+<li><strong>보안 당직:</strong> 별도 조사 기록에 로그인 경보 번호·시각·대상·관찰된 신원을 적고 당시 접근 기록 및 승인된 정비 건과 대조합니다. 승인 일정이 있다는 사실과 그 시간에 그 신원이 실제 작업했다는 증거는 구분합니다.</li>
+<li><strong>두 기록 연결:</strong> 양쪽 티켓에 공통 서버 ID와 상대 티켓 번호를 적습니다. 한쪽 상태를 바꿀 때 다른 쪽이 자동으로 닫히지 않게 하고, 각 검증자가 확인한 원본의 참조를 남깁니다.</li>
+</ul>
 <h2 id="판단에-쓸-기록">판단에 쓸 기록</h2>
 <ul>
 <li><strong>패키지 기록:</strong> 대상 서버와 패키지 버전이 적혀 있고 수정 담당자와 배포 시간이 정해져 있습니다.</li>
@@ -37,6 +43,7 @@
 <nav class="pager-nav" aria-label="장 이동"><a href="/aws-sol-arch/handbook/weekend-sla/">← 이전 장 · 금요일 오후에 발견한 취약점, 72시간은 언제 끝날까?</a><a href="/aws-sol-arch/handbook/audit-period/">다음 장 · 오늘 찍은 화면으로 지난 분기 권한 검토를 증명할까? →</a><a href="/aws-sol-arch/handbook/">전체 목차</a></nav></article>
 <aside class="article-sidebar"><details open><summary>이 글의 순서</summary><nav id="TableOfContents">
   <ul>
+    <li><a href="#한-서버에서-나온-두-알림을-다른-증거로-닫기">한 서버에서 나온 두 알림을 다른 증거로 닫기</a></li>
     <li><a href="#판단에-쓸-기록">판단에 쓸 기록</a></li>
     <li><a href="#내-판단">내 판단</a></li>
     <li><a href="#조건을-하나-바꾼다면">조건을 하나 바꾼다면?</a></li>

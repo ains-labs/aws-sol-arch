@@ -8,6 +8,12 @@
 <a class="back-link" href="/aws-sol-arch/topics/ccoe/">← CCoE 리더십 문서 목록</a>
 <header class="article-header"><p class="eyebrow">AWS SOLUTION ARCHITECTURE</p><h1>수정은 앱 팀, 재검사는 운영팀이라면 누가 티켓을 맡을까?</h1><p class="article-description">실행 담당과 종결 책임을 분리해 팀 사이에서 작업이 멈추지 않게 합니다.</p><p class="small-note"><span class="state"><a href="/aws-sol-arch/topics/ccoe/#c2">C2 · 실행 책임과 자원 배정</a></span></p></header>
 <div class="article-content"><p>가상 장애 회의에서 앱 팀은 수정 파일을 만들었고, 운영팀은 파일을 받을 준비가 됐다고 말합니다. 양쪽 모두 “우리 일은 끝났다”며 티켓을 상대 팀으로 돌렸습니다.</p>
+<h2 id="팀-사이에서-티켓이-멈춘-곳-찾기">팀 사이에서 티켓이 멈춘 곳 찾기</h2>
+<ul>
+<li><strong>앱 팀에서 운영팀으로:</strong> 수정 버전·적용 대상·변경 요청 번호를 한 묶음으로 넘깁니다. 운영팀은 인수자와 실제 배포 가능 시각을 회신합니다. 티켓의 담당 팀 이름만 바꾼 것은 인수 확인이 아닙니다.</li>
+<li><strong>운영팀에서 검증자로:</strong> 운영팀이 실행 중인 버전과 배포 기록을 남기면 검증자는 같은 대상·버전의 검사 결과를 연결합니다. 수정 파일을 받았다는 회신은 배포 증거가 아닙니다.</li>
+<li><strong>진행 책임자:</strong> 인수 시각이나 검증 결과가 비어 있는 단계를 찾아 그 담당자에게 다음 확인 시각을 요청합니다. 위험을 받아들여 기한을 바꾸는 일은 별도 승인 기록으로 남깁니다.</li>
+</ul>
 <h2 id="판단에-쓸-기록">판단에 쓸 기록</h2>
 <ul>
 <li><strong>약속한 완료 조건:</strong> 운영에 배포한 버전을 다시 검사해 해당 문제가 해소돼야 합니다.</li>
@@ -35,6 +41,7 @@
 <nav class="pager-nav" aria-label="장 이동"><a href="/aws-sol-arch/handbook/runbook-revision/">← 이전 장 · 당직자가 같은 경보를 다르게 처리했다면 런북을 바꿀까?</a><a href="/aws-sol-arch/handbook/executive-brief/">다음 장 · 발견 건수가 두 배가 되면 경영진에 악화라고 보고할까? →</a><a href="/aws-sol-arch/handbook/">전체 목차</a></nav></article>
 <aside class="article-sidebar"><details open><summary>이 글의 순서</summary><nav id="TableOfContents">
   <ul>
+    <li><a href="#팀-사이에서-티켓이-멈춘-곳-찾기">팀 사이에서 티켓이 멈춘 곳 찾기</a></li>
     <li><a href="#판단에-쓸-기록">판단에 쓸 기록</a></li>
     <li><a href="#내-판단">내 판단</a></li>
     <li><a href="#조건을-하나-바꾼다면">조건을 하나 바꾼다면?</a></li>

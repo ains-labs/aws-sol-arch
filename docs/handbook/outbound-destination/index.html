@@ -8,6 +8,12 @@
 <a class="back-link" href="/aws-sol-arch/topics/review/">← 보안 아키텍처 리뷰 문서 목록</a>
 <header class="article-header"><p class="eyebrow">AWS SOLUTION ARCHITECTURE</p><h1>출고 프로그램에 인터넷 전체 접근이 필요할까?</h1><p class="article-description">외부로 보내는 통신의 목적지와 실패 시 동작을 검토합니다.</p><p class="small-note"><span class="state"><a href="/aws-sol-arch/topics/review/#r2">R2 · 통신 경로</a></span></p></header>
 <div class="article-content"><p>공장 출고 프로그램이 운송사에 송장 번호를 보냅니다. 새 연동 제안에는 “택배사 연결을 위해 외부 통신 허용”이라고만 적혀 있습니다.</p>
+<h2 id="송장-한-건이-접수되거나-대기열에-남는-과정">송장 한 건이 접수되거나 대기열에 남는 과정</h2>
+<ul>
+<li><strong>정상 접수:</strong> 출고 프로그램이 합성 송장에 업무 번호를 붙입니다. 송신 정책은 승인 목적지로만 전달하고, 프로그램은 운송사에서 돌려준 접수 번호를 같은 업무 번호에 연결합니다.</li>
+<li><strong>정책 거부와 접수 장애:</strong> 허용 목록 밖 시험 주소라면 송신 정책에서 거부 기록을 찾습니다. 허용된 운송사가 응답하지 않았다면 프로그램의 보류 대기열과 운영 알림을 찾습니다. 둘 다 ‘응답 없음’으로만 기록하면 어느 지점에서 멈췄는지 알 수 없습니다.</li>
+<li><strong>다시 보낼 때:</strong> 접수 응답만 유실됐을 수 있습니다. 승인된 접수 조회나 중복 방지 절차로 기존 접수 여부를 확인한 뒤 같은 업무 번호로 후속 처리합니다. 새 업체에 임의로 보내지는 않습니다.</li>
+</ul>
 <h2 id="판단에-쓸-기록">판단에 쓸 기록</h2>
 <ul>
 <li><strong>계약한 목적지:</strong> 운송사가 승인한 접수 경로 하나와 시험용 주소가 있습니다.</li>
@@ -36,6 +42,7 @@
 <nav class="pager-nav" aria-label="장 이동"><a href="/aws-sol-arch/handbook/workload-identity/">← 이전 장 · 개발자가 퇴사해도 월말 집계는 계속 돌아갈까?</a><a href="/aws-sol-arch/handbook/read-trace/">다음 장 · 로그인이 찍히면 누가 원본 파일을 읽었는지도 알 수 있을까? →</a><a href="/aws-sol-arch/handbook/">전체 목차</a></nav></article>
 <aside class="article-sidebar"><details open><summary>이 글의 순서</summary><nav id="TableOfContents">
   <ul>
+    <li><a href="#송장-한-건이-접수되거나-대기열에-남는-과정">송장 한 건이 접수되거나 대기열에 남는 과정</a></li>
     <li><a href="#판단에-쓸-기록">판단에 쓸 기록</a></li>
     <li><a href="#내-판단">내 판단</a></li>
     <li><a href="#조건을-하나-바꾼다면">조건을 하나 바꾼다면?</a></li>

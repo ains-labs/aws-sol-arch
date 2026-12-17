@@ -8,6 +8,12 @@ description: "설계 단계에서 실제 데이터 읽기 한 건을 보관처�
 
 협력사 계정이 접속한 시각은 남습니다. 그러나 이번 설계의 목표는 누가 어느 요약 파일을 읽었는지 나중에 확인하는 것입니다.
 
+## 파일 읽기와 최종 사용자를 한 줄로 잇기
+
+- **서로 다른 두 요청:** 시험 사용자 가와 나에게 서로 다른 합성 파일을 줍니다. 앱은 사용자 식별자와 업무 요청 번호를 남기고 저장소에 읽기를 요청합니다. 원본 문서 내용은 로그에 넣지 않습니다.
+- **저장소 측 기록:** S3 예시에서는 시험 대상의 읽기 데이터 이벤트를 추적에 포함해야 합니다.[27][29] 객체 읽기 이벤트가 중앙 보관처에 도착하면 호출 역할·객체 키·요청 번호를 확인합니다. 로그인 성공은 이 이벤트를 대신하지 못합니다.
+- **공유 역할인 경우:** 앱이 저장소를 공통 역할로 호출하면 저장소에 찍힌 이름은 앱의 역할입니다. 앱의 업무 요청 번호에 저장소 응답의 요청 ID를 연결해야 사용자 가의 요청과 나의 요청을 구별할 수 있습니다. 단지 시간이 가깝다는 이유로 연결하지 않습니다.
+
 ## 판단에 쓸 기록
 
 - **현재 기록:** 로그인 성공과 관리자의 권한 변경 기록만 있습니다.
@@ -38,3 +44,8 @@ description: "설계 단계에서 실제 데이터 읽기 한 건을 보관처�
 ![로그인 기록 대신 사용자별 파일 읽기 두 건을 끝까지 추적하는 순서](sequence.svg)
 
 [그림 크게 보기](sequence.svg) · [Mermaid 원본](sequence.mmd) · [기본편: 보안 아키텍처 리뷰](../review/)
+
+## Sources
+
+[27] https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html — Logging data events - AWS CloudTrail
+[29] https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-record-contents.html — CloudTrail record contents for management, data, and network activity events - AWS CloudTrail

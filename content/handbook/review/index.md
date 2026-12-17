@@ -47,9 +47,20 @@ description: "다섯 참조 설계로 새 워크로드와 중대 변경을 검�
 2. **암호화된 요약에는 키 권한도 필요합니다.** 고객 관리형 KMS 키로 S3 객체를 암호화했다면 요약 읽기에는 `kms:Decrypt`도 필요합니다. 허용된 요약까지 실패하면 S3 객체 읽기 권한과 해당 키 사용 권한을 따로 대조합니다. 원인을 모른 채 원본 경로나 모든 키를 열어 주지 않습니다.[31]
 3. **리뷰어가 전달된 로그를 대조합니다.** 추적에 시험 버킷의 S3 읽기 데이터 이벤트를 포함하고, 보관처에서 요약 읽기 이벤트의 역할·객체·시각을 원래 요청과 맞춥니다. 관리 이벤트만 켜져 있으면 요약 다운로드에 성공해도 `GetObject`는 기록되지 않습니다.[27][29]
 
+### 실제 연동에서는 네 지점을 더 확인한다
+
+품질팀이 제출할 자료는 ‘망 분리 완료’ 같은 체크 표시가 아닙니다. **시험에 쓴 신원과 파일은 그대로 두고, 경로 또는 설정 하나만 바꿨을 때 무엇이 달라지는지** 보여 줍니다. 아래는 합성 자료로 수행할 인수 시험입니다.
+
+- **누가 요청하나 — 작업 시작과 파일 읽기:** 스케줄러가 집계를 시작할 권한과 배치가 원본을 읽는 권한은 다릅니다. 예를 들어 GCP Cloud Run에서는 배포한 사람과 실제 API를 호출하는 서비스 신원이 다를 수 있습니다. 작업 설정에 지정한 서비스 계정과 입력 저장소의 호출 기록을 맞춰 봅니다. 개발자가 직접 실행해 성공한 기록으로 대체하지 않습니다.[39] [월말 집계 사례](../workload-identity/)
+- **어느 길로 들어오나 — 전용 경로와 예전 공개 경로:** 같은 유효한 신원으로 같은 합성 요약을 두 승인된 시험 위치에서 요청합니다. 허용 경로는 진입점 기록과 요약 반환 기록이 이어져야 하고, 허용하지 않은 경로는 경로 정책에서 막혀야 합니다. 비밀번호가 틀려 거부된 것이라면 망 분리는 아직 미확인입니다. [협력사 회선 사례](../partner-route/)
+- **어떤 값으로 인증하나 — 비밀 버전과 실제 DB 연결:** AWS Secrets Manager의 Lambda 회전은 새 값 생성, 대상 시스템에 설정, 새 자격 증명 시험, 현재 버전 표시 변경 단계를 구분합니다.[38] 웹과 야간 배치가 새 값을 다시 읽었는지는 별도 문제입니다. 각 작업 신원으로 새 DB 연결을 열어 합성 조회가 성공하는지 확인합니다. 확인서에는 비밀번호가 아니라 작업 번호와 버전만 적습니다. [야간 배치 사례](../nightly-secret/)
+- **어떤 기록이 도착하나 — 로그인과 자료 열람:** Azure에서도 구독의 관리 작업 기록만으로 파일 열람자를 특정할 수 없습니다. 예컨대 Blob 읽기를 검토할 때는 Blob 서비스의 진단 설정에서 읽기 로그와 목적지를 지정한 뒤 합성 읽기를 보내고, 목적지에서 시각·작업·객체를 맞춥니다. 로그 범주는 `StorageRead`입니다.[40][44] 앱이 공통 신원으로 읽었다면 최종 이용자는 앱의 요청 기록과 연결해야 합니다. [읽기 추적 사례](../read-trace/)
+
+**검토자의 산출물:** 시험마다 `호출 신원 / 대상 / 바꾼 조건 / 기대 결과 / 관측 기록`을 한 줄로 남깁니다. 실패했다면 담당자가 설계를 고친 뒤 같은 조건으로 다시 시험합니다. 성공했더라도 예외가 남으면 아래 절차대로 위험 소유자가 따로 결정합니다.
+
 ## 승인, 조건부 승인, 반려
 
-![기술 리뷰어가 보완 통제와 잔여 위험을 검토하고 위임된 위험 소유자가 예외 수용 여부를 결정하는 순서](sequence.svg)
+![협력사 시험 역할로 요약과 원본 읽기를 비교한 뒤 기술 검토와 기한부 위험 수용을 구분하는 순서](sequence.svg)
 
 [그림 크게 보기](sequence.svg) · [Mermaid 원본](sequence.mmd)
 
@@ -88,3 +99,7 @@ description: "다섯 참조 설계로 새 워크로드와 중대 변경을 검�
 [27] https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html — Logging data events - AWS CloudTrail
 [29] https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-record-contents.html — CloudTrail record contents for management, data, and network activity events - AWS CloudTrail
 [31] https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html — Using server-side encryption with AWS KMS keys (SSE-KMS) - Amazon Simple Storage Service
+[38] https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotate-secrets_lambda-functions.html — Lambda rotation functions - AWS Secrets Manager
+[39] https://cloud.google.com/run/docs/securing/service-identity — Introduction to service identity | Cloud Run | Google Cloud Documentation
+[40] https://learn.microsoft.com/en-us/azure/azure-monitor/essentials/diagnostic-settings — Diagnostic Settings in Azure Monitor - Azure Monitor | Microsoft Learn
+[44] https://learn.microsoft.com/en-us/azure/azure-monitor/reference/supported-logs/microsoft-storage-storageaccounts-blobservices-logs — Supported log categories - Microsoft.Storage/storageAccounts/blobServices - Azure Monitor | Microsoft Learn

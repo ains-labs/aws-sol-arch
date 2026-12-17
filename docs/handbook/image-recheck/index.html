@@ -8,6 +8,12 @@
 <a class="back-link" href="/aws-sol-arch/topics/posture/">← 취약점·컴플라이언스 문서 목록</a>
 <header class="article-header"><p class="eyebrow">AWS SOLUTION ARCHITECTURE</p><h1>새 이미지는 깨끗한데 구버전 한 대가 남았다면?</h1><p class="article-description">검사 성공을 실제 배포 범위 전체의 해소와 구분합니다.</p><p class="small-note"><span class="state"><a href="/aws-sol-arch/topics/posture/#p3">P3 · 조치 기한과 종결</a></span></p></header>
 <div class="article-content"><p>품질 서비스는 같은 역할의 서버 6대로 운영합니다. 가상 티켓 한 건의 종결 기준은 “6대 모두 수정 버전을 실행하고 그 버전 재검사에서 해당 취약점 해소를 확인”하는 것입니다.</p>
+<h2 id="검사한-이미지와-실행-중인-여섯-대-맞춰-보기">검사한 이미지와 실행 중인 여섯 대 맞춰 보기</h2>
+<ul>
+<li><strong>비교 키:</strong> 검사 담당자는 수정 이미지를 태그 이름 대신 내용 식별자(다이제스트)로 기록합니다. 같은 이름의 태그가 새 버전을 가리켜도 이미 실행 중인 인스턴스가 전부 바뀌었다는 뜻은 아닙니다.</li>
+<li><strong>배포 쪽 대조:</strong> 운영 담당자는 여섯 대 각각에서 실제 실행 중인 이미지의 식별자를 가져와 검사 결과 옆에 놓습니다. 배포를 요청한 버전만 여섯 줄 복사하지 않습니다.</li>
+<li><strong>종결 증거:</strong> 같은 플랫폼용 이미지라는 전제에서 대상별 식별자가 검사한 버전과 일치하는지, 그 검사에서 해당 패키지의 문제가 해소됐는지를 봅니다. 한 줄이라도 다르면 그 행을 교체·검증 담당자에게 돌려보냅니다.</li>
+</ul>
 <h2 id="판단에-쓸-기록">판단에 쓸 기록</h2>
 <ul>
 <li><strong>재검사:</strong> 새 이미지의 식별자와 해당 취약점 해소 결과가 있습니다.</li>
@@ -35,6 +41,7 @@
 <nav class="pager-nav" aria-label="장 이동"><a href="/aws-sol-arch/handbook/risk-order/">← 이전 장 · 같은 위험 등급 두 건 중 어느 것을 먼저 완화할까?</a><a href="/aws-sol-arch/handbook/audit-sample/">다음 장 · 표본 5건이 모두 맞으면 변경 50건 모두 통과일까? →</a><a href="/aws-sol-arch/handbook/">전체 목차</a></nav></article>
 <aside class="article-sidebar"><details open><summary>이 글의 순서</summary><nav id="TableOfContents">
   <ul>
+    <li><a href="#검사한-이미지와-실행-중인-여섯-대-맞춰-보기">검사한 이미지와 실행 중인 여섯 대 맞춰 보기</a></li>
     <li><a href="#판단에-쓸-기록">판단에 쓸 기록</a></li>
     <li><a href="#내-판단">내 판단</a></li>
     <li><a href="#조건을-하나-바꾼다면">조건을 하나 바꾼다면?</a></li>
