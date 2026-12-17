@@ -1,0 +1,14 @@
+sequenceDiagram
+    accTitle: 교육 서버의 반납 결정
+    accDescr: 반납 시각에 운영자가 사용 종료와 보관 사본, 폐기 승인을 확인한다. 정보가 빠지면 다음 확인 시각을 잡는다.
+    participant O as 운영자
+    participant T as 교육 담당
+    participant A as 보관처
+    O->>T: 사용 종료와 폐기 승인 확인
+    T-->>O: 반납 상태와 보관 대상
+    O->>A: 보관 사본이 열리는지 확인
+    alt 승인·사본·의존성 확인 완료
+        O->>O: 지정한 서버만 정리하고 잔여 자원 확인
+    else 하나라도 미확인
+        O->>T: 폐기 보류 및 재확인 시각 합의
+    end

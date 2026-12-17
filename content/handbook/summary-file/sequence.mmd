@@ -1,0 +1,11 @@
+sequenceDiagram
+    accTitle: 요약 파일 하나를 공유하기 전 검토
+    accDescr: 실제 전달본에서 승인된 열만 있는지 확인하고 지정 및 비지정 시험 사용자의 읽기 결과를 대조한다.
+    participant Q as 품질팀
+    participant R as 검토자
+    participant S as 공유 저장소
+    Q->>R: 두 열만 옮긴 새 전달본 제출
+    R->>R: 파일을 다시 열어 열·시트·링크 확인
+    R->>S: 지정 사용자와 비지정 사용자로 시험
+    S-->>R: 각각 읽기 성공과 거부 결과
+    R-->>Q: 두 조건 통과 시 지정 수신자에게 공유

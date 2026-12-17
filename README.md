@@ -4,12 +4,12 @@
 
 가상의 제조사 품질팀이 협력사에 불량률 리포트를 제공한다. 네 번의 결정을 따라가며 AWS를 중심으로 GCP·Azure의 통제 목표와 증거를 비교한다. 해설을 읽기 전에 **결정 / 확신도 / 결정을 뒤집을 증거**를 적어 본다.
 
-| 장 | 결정 | 원고 |
-|---|---|---|
-| 1 | 계정을 발급한 뒤 어떤 증거가 있어야 인계할까? | [랜딩 존](content/handbook/landing-zone/index.md) |
-| 2 | 외부 연동의 잔여 위험은 누가 수용할까? | [설계 리뷰와 예외](content/handbook/review/index.md) |
-| 3 | 패치 배포와 취약점 종결은 어떻게 다른가? | [취약점과 감사 증거](content/handbook/posture/index.md) |
-| 4 | 같은 사실로 고객과 운영 리더에게 어떤 결정을 요청할까? | [CCoE 운영과 멘토링](content/handbook/ccoe/index.md) |
+| 장 | 결정 | 기본편 | 쉬운 사례 |
+|---|---|---|---|
+| 1 | 계정을 발급한 뒤 어떤 증거가 있어야 인계할까? | [랜딩 존](content/handbook/landing-zone/index.md) | [교육 서버 반납](content/handbook/training-server/index.md) |
+| 2 | 외부 연동의 잔여 위험은 누가 수용할까? | [설계 리뷰와 예외](content/handbook/review/index.md) | [숨긴 시트가 있는 엑셀](content/handbook/summary-file/index.md) |
+| 3 | 패치 배포와 취약점 종결은 어떻게 다른가? | [취약점과 감사 증거](content/handbook/posture/index.md) | [서버 네 대의 점검률](content/handbook/four-servers/index.md) |
+| 4 | 같은 사실로 고객과 운영 리더에게 어떤 결정을 요청할까? | [CCoE 운영과 멘토링](content/handbook/ccoe/index.md) | [아침 보고서 교대 인계](content/handbook/shift-handover/index.md) |
 
 ## 읽고 고치기
 

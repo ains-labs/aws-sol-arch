@@ -5,7 +5,9 @@ import re
 
 root = Path(__file__).resolve().parents[1]
 site = root / 'docs'
-chapters = ('landing-zone', 'review', 'posture', 'ccoe')
+pairs = {'landing-zone': 'training-server', 'review': 'summary-file',
+         'posture': 'four-servers', 'ccoe': 'shift-handover'}
+chapters = (*pairs, *pairs.values())
 assert (site / 'index.html').exists(), 'build the portal first'
 index = (site / 'handbook/index.html').read_text()
 assert '/aws-sol-arch/handbook/' in (site / 'index.html').read_text()
@@ -23,12 +25,14 @@ home = (site / 'index.html').read_text()
 for cls in ('category-nav', 'hero wrap', 'stack-map', 'journal wrap', 'entry-body', 'entry-arrow'):
     assert f'class="{cls}"' in home, f'missing portal element: {cls}'
 search = (site / 'search/index.html').read_text()
-for slug in chapters:
-    topic = f'topics/{slug}/'
-    assert f'/aws-sol-arch/{topic}' in home, slug
-    chapter = f'/aws-sol-arch/handbook/{slug}/'
-    assert chapter in (site / topic / 'index.html').read_text() and chapter in search, slug
-    page = (site / 'handbook' / slug / 'index.html').read_text()
-    assert 'class="article-sidebar"' in page and 'id="TableOfContents"' in page, slug
+for topic_slug, easy_slug in pairs.items():
+    topic = f'topics/{topic_slug}/'
+    assert f'/aws-sol-arch/{topic}' in home, topic_slug
+    listing = (site / topic / 'index.html').read_text()
+    for slug in (topic_slug, easy_slug):
+        chapter = f'/aws-sol-arch/handbook/{slug}/'
+        assert chapter in listing and chapter in search, slug
+        page = (site / 'handbook' / slug / 'index.html').read_text()
+        assert 'class="article-sidebar"' in page and 'id="TableOfContents"' in page, slug
 assert 'name="q"' in home and 'name="category"' in home
 print(f'Portal → categories/search → {len(chapters)} chapters, sidebars, answers and diagrams: OK')

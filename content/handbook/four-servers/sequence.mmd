@@ -1,0 +1,12 @@
+sequenceDiagram
+    accTitle: 점검률과 문제 수를 따로 세기
+    accDescr: 대장에서 분모를 정하고 오늘 성공한 검사와 원본 발견을 대조한다. 미점검 서버는 별도로 보고한다.
+    participant O as 당직자
+    participant I as 자산 대장
+    participant S as 검사 기록
+    participant L as 팀장
+    O->>I: 오늘 점검 대상 조회
+    I-->>O: 서버 네 대
+    O->>S: 성공 기록과 원본 문제 번호 대조
+    S-->>O: 세 대 점검 및 F-12 한 건
+    O-->>L: 점검 3/4 · 관측 1건 · 미점검 1대

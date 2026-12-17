@@ -1,0 +1,11 @@
+sequenceDiagram
+    accTitle: 오전 교대 인계와 다음 보고
+    accDescr: 야간 당직이 시각과 확인 범위를 넘긴 뒤 주간 당직은 담당자·확인 순서·다음 보고 시각을 되짚어 말한다.
+    participant N as 야간 당직
+    participant D as 주간 당직
+    participant C as 고객 책임자
+    N->>D: 09시 05분 발송 기록 없음·생성 미확인
+    D-->>N: 생성부터 확인하고 09시 20분에 보고
+    D->>C: 최신 수치 미확인 및 지연 안내
+    C-->>D: 회의 진행 방식 결정
+    D->>D: 생성·발송·수신 기록 분리 확인

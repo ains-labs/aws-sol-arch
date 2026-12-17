@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>쉬운 사례 · 서버 네 대 중 몇 대를 점검했을까? | 클라우드 보안 아키텍트 핸드북</title><link rel="stylesheet" href="/aws-sol-arch/site.css"><link rel="stylesheet" href="/aws-sol-arch/portal.css"></head>
+<body><a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="site-header wrap"><a class="brand" href="/aws-sol-arch/" aria-label="aws-sol-arch 홈"><span class="brand-mark" aria-hidden="true">A/</span><span>aws-sol-arch<span class="brand-sub">DOCUMENTATION PORTAL</span></span></a>
+<nav aria-label="주 메뉴"><a href="/aws-sol-arch/#categories">카테고리</a><a href="/aws-sol-arch/search/">전체 검색</a><a href="/aws-sol-arch/about/">포털 안내</a></nav>
+<nav class="category-nav" aria-label="문서 카테고리"><a href="/aws-sol-arch/topics/landing-zone/">랜딩 존 거버넌스</a><a href="/aws-sol-arch/topics/review/">보안 아키텍처 리뷰</a><a href="/aws-sol-arch/topics/posture/">취약점·컴플라이언스</a><a href="/aws-sol-arch/topics/ccoe/">CCoE 리더십</a></nav></header>
+<main id="main"><div class="article-shell wrap"><article>
+<a class="back-link" href="/aws-sol-arch/topics/posture/">← 취약점·컴플라이언스 문서 목록</a>
+<header class="article-header"><p class="eyebrow">AWS SOLUTION ARCHITECTURE</p><h1>쉬운 사례 · 서버 네 대 중 몇 대를 점검했을까?</h1><p class="article-description">출석부처럼 자산 대장과 검사 기록을 맞춰 보고, ‘문제 없음’과 ‘검사 안 함’을 구분한다.</p><p class="small-note"><span class="state">사례 7장</span></p></header>
+<div class="article-content"><p>금요일 10시, 당직자가 리포트 서버 네 대의 점검 결과를 보고한다. 알림함에는 두 줄이 있다. 한 줄은 검사 도구가 보낸 알림, 다른 한 줄은 같은 알림을 모아 보여 주는 대시보드의 사본이다. 팀장이 “그러면 서버 두 대에 문제가 있나요?”라고 묻는다.</p>
+<h2 id="숫자를-세기-전에-출석부부터-펴기">숫자를 세기 전에 출석부부터 펴기</h2>
+<p>아래는 계산을 위한 가상 기록이다. 점검 범위는 대장에 있는 네 대이고, ‘점검’은 <strong>오늘 약속한 검사가 성공한 경우</strong>만 뜻한다.</p>
+<table>
+	<thead>
+			<tr>
+					<th>대장의 서버</th>
+					<th>오늘 검사</th>
+					<th>검사 결과</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>가</td>
+					<td>성공</td>
+					<td>열린 문제 F-12 한 건. 대시보드에도 같은 서버·문제·원본 번호 F-12로 표시됨</td>
+			</tr>
+			<tr>
+					<td>나</td>
+					<td>성공</td>
+					<td>이번 검사에서 발견 없음</td>
+			</tr>
+			<tr>
+					<td>다</td>
+					<td>성공</td>
+					<td>이번 검사에서 발견 없음</td>
+			</tr>
+			<tr>
+					<td>라</td>
+					<td>성공 기록 없음</td>
+					<td>알 수 없음</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>첫 판단:</strong> 점검률, 발견된 고유 문제 수, 아직 상태를 모르는 서버 수를 각각 적어 보자. 숫자 옆에 ‘대’와 ‘건’을 붙이면 무엇을 세고 있는지 드러난다.</p>
+<details class="answer callout"><summary>내 판단을 적은 뒤 해설 보기</summary><div><strong>점검률은 75%다.</strong> 네 대 중 세 대에서 검사가 성공했다. 관측된 고유 문제는 <strong>1건</strong>이고, ‘이번 검사에서 발견 없음’은 <strong>2대</strong>다. ‘라’ 한 대는 미점검이므로 문제가 있는지 없는지 모른다. 보고 문장은 “4대 중 3대 점검, 관측된 문제 1건, 미점검 1대”면 충분하다. 알림 줄 수를 세거나 미점검을 정상으로 넣으면 다른 결론이 나온다.</div></details>
+
+<p><img src="sequence.svg" alt="운영자가 자산 대장으로 점검 대상을 정하고 검사 기록과 알림 원본을 대조해 점검률과 미점검 대상을 따로 보고하는 순서"></p>
+<p><a href="sequence.svg">그림 크게 보기</a> · <a href="sequence.mmd">Mermaid 원본</a></p>
+<h2 id="조건-바꾸기-라-서버가-뒤늦게-응답했다">조건 바꾸기: 라 서버가 뒤늦게 응답했다</h2>
+<p>11시에 ‘라’의 검사가 성공했고 발견된 문제가 없다. ‘가’ 담당자는 패치를 마쳤지만 재검사 결과는 아직 못 받았다. 10시 보고에서 <strong>바뀌는 수치와 그대로인 수치</strong>는 무엇일까?</p>
+<details class="answer callout"><summary>내 판단을 적은 뒤 해설 보기</summary><div>점검률은 <strong>4/4 = 100%</strong>, 미점검은 <strong>0대</strong>, 이번 검사에서 발견 없음은 <strong>3대</strong>로 바뀐다. 하지만 ‘가’의 F-12는 여전히 열린 <strong>1건</strong>이다. 패치했다는 말이나 점검률 100%는 해소 증거가 아니다. 실제 배포 버전을 다시 검사해 성공하고 그 결과에서 F-12가 해소됐음을 확인한 뒤 닫는다. 이때도 ‘모든 보안 문제가 없다’가 아니라 ‘이 검사 범위에서 해당 문제가 해소됐다’고 쓴다.</div></details>
+
+<p><a href="../posture/">기본편: 취약점 기한 관리와 감사 증거</a></p>
+</div>
+<nav class="pager-nav" aria-label="장 이동"><a href="/aws-sol-arch/handbook/summary-file/">← 이전 장 · 쉬운 사례 · 숨긴 시트가 있는 엑셀을 보내도 될까?</a><a href="/aws-sol-arch/handbook/shift-handover/">다음 장 · 쉬운 사례 · 아침 보고서가 안 왔는데 교대 시간이라면? →</a><a href="/aws-sol-arch/handbook/">전체 목차</a></nav></article>
+<aside class="article-sidebar"><details open><summary>이 글의 순서</summary><nav id="TableOfContents">
+  <ul>
+    <li><a href="#숫자를-세기-전에-출석부부터-펴기">숫자를 세기 전에 출석부부터 펴기</a></li>
+    <li><a href="#조건-바꾸기-라-서버가-뒤늦게-응답했다">조건 바꾸기: 라 서버가 뒤늦게 응답했다</a></li>
+  </ul>
+</nav></details></aside></div></main>
+<footer class="site-footer wrap"><p>가상 사례이며 현대·메가존의 정책이나 운영 실적이 아닙니다.</p><p class="mono">HUGO / STATIC SITE · <a href="https://github.com/ains-labs/aws-sol-arch">문서 원본</a></p></footer></body></html>
