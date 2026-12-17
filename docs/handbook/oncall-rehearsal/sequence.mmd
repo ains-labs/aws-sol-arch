@@ -1,0 +1,11 @@
+sequenceDiagram
+    accTitle: 신입 당직자의 중지 판단
+    accDescr: 정상 버튼 조작 대신 독립 중지와 인계가 되는지 격리된 연습으로 확인하는 순서
+    participant A as 당직 리드
+    participant B as 신입 엔지니어
+    participant C as 인수자
+    A->>B: 기록이 불완전한 연습 건 전달
+    B->>B: 재발송 중지 및 미확인 항목 기록
+    B->>C: 파일 날짜와 확인할 기록 인계
+    C-->>A: 메모로 조사를 이어간 결과
+    A-->>B: 이번 작업의 평가와 다음 연습 안내

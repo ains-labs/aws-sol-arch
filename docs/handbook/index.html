@@ -36,6 +36,43 @@
 			</tr>
 	</tbody>
 </table>
+<h2 id="주제별-추가-사례">주제별 추가 사례</h2>
+<table>
+	<thead>
+			<tr>
+					<th>카테고리</th>
+					<th>사례 1</th>
+					<th>사례 2</th>
+					<th>사례 3</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>계정과 랜딩 존</td>
+					<td><a href="owner-tag/">소유자 없는 비용 명세</a></td>
+					<td><a href="subscription-move/">구독 이동 전 권한 비교</a></td>
+					<td><a href="log-gap/">로그 수집 공백 복구</a></td>
+			</tr>
+			<tr>
+					<td>보안 아키텍처 리뷰</td>
+					<td><a href="nightly-secret/">야간 배치의 비밀번호 교체</a></td>
+					<td><a href="restore-key/">복구 계정의 암호화 키</a></td>
+					<td><a href="partner-route/">협력사 전용 회선 전환</a></td>
+			</tr>
+			<tr>
+					<td>취약점·컴플라이언스</td>
+					<td><a href="weekend-sla/">주말을 포함한 수정 기한</a></td>
+					<td><a href="login-alert/">이상 로그인과 패치 분리</a></td>
+					<td><a href="audit-period/">분기 권한 검토의 감사 증거</a></td>
+			</tr>
+			<tr>
+					<td>CCoE 리더십</td>
+					<td><a href="standard-rollout/">표준 개정과 전환 기한</a></td>
+					<td><a href="competing-requests/">운영 인력 우선순위</a></td>
+					<td><a href="oncall-rehearsal/">신입 당직자의 중지 판단</a></td>
+			</tr>
+	</tbody>
+</table>
 <h2 id="스스로-이해도를-확인하는-법">스스로 이해도를 확인하는 법</h2>
 <p>해설을 열기 전에 <strong>내 결정 / 확신도 / 결정을 뒤집을 증거</strong>를 한 줄씩 쓴다. 답이 맞아도 근거가 다르면 ‘아직 설명하지 못함’으로 표시한다. 다음 날에는 공급자를 바꿔 같은 결론이 성립하는지 동료에게 설명해 본다. 4장의 종합 문제에서 가장 자신 있게 틀린 항목부터 다시 읽는다.</p>
 </div><form class="site-search" role="search" action="/aws-sol-arch/search/" method="get"><label for="site-search-q">문서 검색</label><label class="category-select" for="site-search-category">카테고리 <select id="site-search-category" name="category"><option value="all">전체 카테고리</option><option value="landing-zone">랜딩 존 거버넌스</option><option value="review">보안 아키텍처 리뷰</option><option value="posture">취약점·컴플라이언스</option><option value="ccoe">CCoE 리더십</option></select></label><div class="search-fields"><input id="site-search-q" name="q" type="search" maxlength="200" placeholder="제목, 본문 또는 키워드" aria-describedby="search-help"><button type="submit">검색</button></div><p id="search-help">전체 또는 선택한 카테고리의 제목·설명·본문을 검색합니다.</p></form>
@@ -55,6 +92,30 @@
 <article class="entry"><div class="entry-meta"><span class="mono">07</span></div><div class="entry-body"><h3><a href="/aws-sol-arch/handbook/four-servers/">쉬운 사례 · 서버 네 대 중 몇 대를 점검했을까?</a></h3><p>출석부처럼 자산 대장과 검사 기록을 맞춰 보고, ‘문제 없음’과 ‘검사 안 함’을 구분한다.</p></div><a class="entry-arrow" href="/aws-sol-arch/handbook/four-servers/" aria-label="쉬운 사례 · 서버 네 대 중 몇 대를 점검했을까? 열기">↗</a></article>
 
 <article class="entry"><div class="entry-meta"><span class="mono">08</span></div><div class="entry-body"><h3><a href="/aws-sol-arch/handbook/shift-handover/">쉬운 사례 · 아침 보고서가 안 왔는데 교대 시간이라면?</a></h3><p>‘확인 중’ 한마디 대신, 다음 사람이 바로 움직일 수 있는 인계 메모와 고객 안내를 써 본다.</p></div><a class="entry-arrow" href="/aws-sol-arch/handbook/shift-handover/" aria-label="쉬운 사례 · 아침 보고서가 안 왔는데 교대 시간이라면? 열기">↗</a></article>
+
+<article class="entry"><div class="entry-meta"><span class="mono">09</span></div><div class="entry-body"><h3><a href="/aws-sol-arch/handbook/owner-tag/">담당자 이름이 비어 있는 서버, 지난달 비용을 누가 맡을까?</a></h3><p>소유자 없는 비용 명세 · 어느 팀에 비용을 배정할까요?</p></div><a class="entry-arrow" href="/aws-sol-arch/handbook/owner-tag/" aria-label="담당자 이름이 비어 있는 서버, 지난달 비용을 누가 맡을까? 열기">↗</a></article>
+
+<article class="entry"><div class="entry-meta"><span class="mono">10</span></div><div class="entry-body"><h3><a href="/aws-sol-arch/handbook/subscription-move/">개발용 Azure 구독을 운영 관리 그룹으로 옮겨도 될까?</a></h3><p>구독 이동 전 권한 비교 · 오늘 바로 운영 구독을 이동할까요?</p></div><a class="entry-arrow" href="/aws-sol-arch/handbook/subscription-move/" aria-label="개발용 Azure 구독을 운영 관리 그룹으로 옮겨도 될까? 열기">↗</a></article>
+
+<article class="entry"><div class="entry-meta"><span class="mono">11</span></div><div class="entry-body"><h3><a href="/aws-sol-arch/handbook/log-gap/">로그가 다시 도착하면 비어 있는 30분도 정상일까?</a></h3><p>로그 수집 공백 복구 · 조사 기록에 09:00부터 수집 정상이라고 적어도 될까요?</p></div><a class="entry-arrow" href="/aws-sol-arch/handbook/log-gap/" aria-label="로그가 다시 도착하면 비어 있는 30분도 정상일까? 열기">↗</a></article>
+
+<article class="entry"><div class="entry-meta"><span class="mono">12</span></div><div class="entry-body"><h3><a href="/aws-sol-arch/handbook/nightly-secret/">낮 보고서가 열리면 이전 비밀번호를 꺼도 될까?</a></h3><p>야간 배치의 비밀번호 교체 · 웹 화면만 보고 기존 비밀번호를 바로 폐기해도 될까요?</p></div><a class="entry-arrow" href="/aws-sol-arch/handbook/nightly-secret/" aria-label="낮 보고서가 열리면 이전 비밀번호를 꺼도 될까? 열기">↗</a></article>
+
+<article class="entry"><div class="entry-meta"><span class="mono">13</span></div><div class="entry-body"><h3><a href="/aws-sol-arch/handbook/restore-key/">백업 성공 표시만으로 복구 설계를 승인할까?</a></h3><p>복구 계정의 암호화 키 · 무엇을 확인해야 두 시간 복구 목표를 승인할 수 있을까요?</p></div><a class="entry-arrow" href="/aws-sol-arch/handbook/restore-key/" aria-label="백업 성공 표시만으로 복구 설계를 승인할까? 열기">↗</a></article>
+
+<article class="entry"><div class="entry-meta"><span class="mono">14</span></div><div class="entry-body"><h3><a href="/aws-sol-arch/handbook/partner-route/">협력사 회선이 늦으면 인터넷 경로를 남겨도 될까?</a></h3><p>협력사 전용 회선 전환 · 협력사에 전환 완료를 알려도 될까요?</p></div><a class="entry-arrow" href="/aws-sol-arch/handbook/partner-route/" aria-label="협력사 회선이 늦으면 인터넷 경로를 남겨도 될까? 열기">↗</a></article>
+
+<article class="entry"><div class="entry-meta"><span class="mono">15</span></div><div class="entry-body"><h3><a href="/aws-sol-arch/handbook/weekend-sla/">금요일 오후에 발견한 취약점, 72시간은 언제 끝날까?</a></h3><p>주말을 포함한 수정 기한 · 이 건은 기한 내 완료인가요, 기한 초과 후 완료인가요?</p></div><a class="entry-arrow" href="/aws-sol-arch/handbook/weekend-sla/" aria-label="금요일 오후에 발견한 취약점, 72시간은 언제 끝날까? 열기">↗</a></article>
+
+<article class="entry"><div class="entry-meta"><span class="mono">16</span></div><div class="entry-body"><h3><a href="/aws-sol-arch/handbook/login-alert/">같은 서버의 이상 로그인과 패키지 경보, 한 티켓으로 닫을까?</a></h3><p>이상 로그인과 패치 분리 · 패치 티켓에 두 경보를 합치고 배포만 기다려도 될까요?</p></div><a class="entry-arrow" href="/aws-sol-arch/handbook/login-alert/" aria-label="같은 서버의 이상 로그인과 패키지 경보, 한 티켓으로 닫을까? 열기">↗</a></article>
+
+<article class="entry"><div class="entry-meta"><span class="mono">17</span></div><div class="entry-body"><h3><a href="/aws-sol-arch/handbook/audit-period/">오늘 찍은 화면으로 지난 분기 권한 검토를 증명할까?</a></h3><p>분기 권한 검토의 감사 증거 · 감사자에게 세 달 모두 검토했다고 답할 수 있을까요?</p></div><a class="entry-arrow" href="/aws-sol-arch/handbook/audit-period/" aria-label="오늘 찍은 화면으로 지난 분기 권한 검토를 증명할까? 열기">↗</a></article>
+
+<article class="entry"><div class="entry-meta"><span class="mono">18</span></div><div class="entry-body"><h3><a href="/aws-sol-arch/handbook/standard-rollout/">표준을 오늘 바꾸면 운영 중인 서비스도 오늘부터 위반일까?</a></h3><p>표준 개정과 전환 기한 · 두 서비스에 같은 조치를 요청할까요?</p></div><a class="entry-arrow" href="/aws-sol-arch/handbook/standard-rollout/" aria-label="표준을 오늘 바꾸면 운영 중인 서비스도 오늘부터 위반일까? 열기">↗</a></article>
+
+<article class="entry"><div class="entry-meta"><span class="mono">19</span></div><div class="entry-body"><h3><a href="/aws-sol-arch/handbook/competing-requests/">엔지니어 한 명에게 긴급 작업 두 건이 들어오면?</a></h3><p>운영 인력 우선순위 · 기술 리드는 누구에게 먼저 무엇을 요청할까요?</p></div><a class="entry-arrow" href="/aws-sol-arch/handbook/competing-requests/" aria-label="엔지니어 한 명에게 긴급 작업 두 건이 들어오면? 열기">↗</a></article>
+
+<article class="entry"><div class="entry-meta"><span class="mono">20</span></div><div class="entry-body"><h3><a href="/aws-sol-arch/handbook/oncall-rehearsal/">런북을 읽은 신입에게 단독 당직을 맡겨도 될까?</a></h3><p>신입 당직자의 중지 판단 · 정상 절차를 한 번 시연했다는 사실만으로 이 작업을 단독으로 맡겨도 될까요?</p></div><a class="entry-arrow" href="/aws-sol-arch/handbook/oncall-rehearsal/" aria-label="런북을 읽은 신입에게 단독 당직을 맡겨도 될까? 열기">↗</a></article>
 </div>
 </section></main>
 <footer class="site-footer wrap"><p>가상 사례이며 현대·메가존의 정책이나 운영 실적이 아닙니다.</p><p class="mono">HUGO / STATIC SITE · <a href="https://github.com/ains-labs/aws-sol-arch">문서 원본</a></p></footer></body></html>

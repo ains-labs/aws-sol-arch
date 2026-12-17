@@ -1,0 +1,11 @@
+sequenceDiagram
+    accTitle: 로그 수집 공백 복구
+    accDescr: 현재 경로 복구와 과거 세 작업의 기록 복원을 별도로 확인하는 순서
+    participant A as 운영 당직
+    participant B as 중앙 보관처
+    participant C as 별도 보관처
+    A->>B: 복구 후 시험 이벤트 확인
+    B-->>A: 09시 35분 이벤트 도착
+    A->>C: 공백 시간의 세 작업 대조
+    C-->>A: 두 작업의 원본 기록
+    Note over A: 나머지 한 건은 미확인으로 기록

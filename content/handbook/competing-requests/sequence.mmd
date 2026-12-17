@@ -1,0 +1,11 @@
+sequenceDiagram
+    accTitle: 운영 인력 우선순위
+    accDescr: 기술 리드가 지연 영향을 비교하고 운영 리더와 고객 책임자가 각자 맡은 결정을 내리는 순서
+    participant A as 기술 리드
+    participant B as 운영 리더
+    participant C as 고객 책임자
+    A->>B: 손실과 마감 비교 후 배정 추천
+    B-->>A: 담당자와 다음 확인 시각
+    A->>C: 고객 영향과 필요한 결정 전달
+    C-->>A: 출하 마감 정정
+    A->>B: 새 조건으로 우선순위 재검토

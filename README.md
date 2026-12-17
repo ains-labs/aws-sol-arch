@@ -11,6 +11,15 @@
 | 3 | 패치 배포와 취약점 종결은 어떻게 다른가? | [취약점과 감사 증거](content/handbook/posture/index.md) | [서버 네 대의 점검률](content/handbook/four-servers/index.md) |
 | 4 | 같은 사실로 고객과 운영 리더에게 어떤 결정을 요청할까? | [CCoE 운영과 멘토링](content/handbook/ccoe/index.md) | [아침 보고서 교대 인계](content/handbook/shift-handover/index.md) |
 
+## 주제별 추가 사례
+
+| 카테고리 | 사례 1 | 사례 2 | 사례 3 |
+|---|---|---|---|
+| 계정과 랜딩 존 | [소유자 없는 비용 명세](content/handbook/owner-tag/index.md) | [구독 이동 전 권한 비교](content/handbook/subscription-move/index.md) | [로그 수집 공백 복구](content/handbook/log-gap/index.md) |
+| 보안 아키텍처 리뷰 | [야간 배치의 비밀번호 교체](content/handbook/nightly-secret/index.md) | [복구 계정의 암호화 키](content/handbook/restore-key/index.md) | [협력사 전용 회선 전환](content/handbook/partner-route/index.md) |
+| 취약점·컴플라이언스 | [주말을 포함한 수정 기한](content/handbook/weekend-sla/index.md) | [이상 로그인과 패치 분리](content/handbook/login-alert/index.md) | [분기 권한 검토의 감사 증거](content/handbook/audit-period/index.md) |
+| CCoE 리더십 | [표준 개정과 전환 기한](content/handbook/standard-rollout/index.md) | [운영 인력 우선순위](content/handbook/competing-requests/index.md) | [신입 당직자의 중지 판단](content/handbook/oncall-rehearsal/index.md) |
+
 ## 읽고 고치기
 
 **사례 해설 작성법:** 질문은 독자가 먼저 판단할 수 있도록 해설 밖에 둡니다. 해설 첫 문장에는 지금 내릴 결정을 씁니다. 경우가 갈리면 ‘검산만 필요할 때’, ‘작업자 이름까지 필요할 때’처럼 실제 조건을 불릿 앞에 놓고, 누가 무엇을 확인하거나 승인할지 적습니다. 숫자는 무엇을 센 것인지 단위를 붙이고, 비유는 같은 결론을 되풀이하지 않을 때만 씁니다.

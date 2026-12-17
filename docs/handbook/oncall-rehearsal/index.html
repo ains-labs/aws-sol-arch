@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>런북을 읽은 신입에게 단독 당직을 맡겨도 될까? | 클라우드 보안 아키텍트 핸드북</title><link rel="stylesheet" href="/aws-sol-arch/site.css"><link rel="stylesheet" href="/aws-sol-arch/portal.css"></head>
+<body><a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="site-header wrap"><a class="brand" href="/aws-sol-arch/" aria-label="aws-sol-arch 홈"><span class="brand-mark" aria-hidden="true">A/</span><span>aws-sol-arch<span class="brand-sub">DOCUMENTATION PORTAL</span></span></a>
+<nav aria-label="주 메뉴"><a href="/aws-sol-arch/#categories">카테고리</a><a href="/aws-sol-arch/search/">전체 검색</a><a href="/aws-sol-arch/about/">포털 안내</a></nav>
+<nav class="category-nav" aria-label="문서 카테고리"><a href="/aws-sol-arch/topics/landing-zone/">랜딩 존 거버넌스</a><a href="/aws-sol-arch/topics/review/">보안 아키텍처 리뷰</a><a href="/aws-sol-arch/topics/posture/">취약점·컴플라이언스</a><a href="/aws-sol-arch/topics/ccoe/">CCoE 리더십</a></nav></header>
+<main id="main"><div class="article-shell wrap"><article>
+<a class="back-link" href="/aws-sol-arch/topics/ccoe/">← CCoE 리더십 문서 목록</a>
+<header class="article-header"><p class="eyebrow">AWS SOLUTION ARCHITECTURE</p><h1>런북을 읽은 신입에게 단독 당직을 맡겨도 될까?</h1><p class="article-description">신입 당직자의 중지 판단 · 정상 절차를 한 번 시연했다는 사실만으로 이 작업을 단독으로 맡겨도 될까요?</p><p class="small-note"><span class="state">사례 20장</span></p></header>
+<div class="article-content"><p>가상 운영팀의 신입 엔지니어가 보고서 재발송 런북을 읽고 정상 절차를 시연했습니다. 이제 혼자 교대를 맡을 차례입니다. 이 서비스는 외부 수신자에게 같은 보고서를 두 번 보내면 안 됩니다.</p>
+<h2 id="판단에-쓸-기록">판단에 쓸 기록</h2>
+<ul>
+<li><strong>완료한 연습:</strong> 리드가 옆에서 안내하는 동안 시험 수신자에게 파일을 한 번 보내는 데 성공했습니다.</li>
+<li><strong>런북의 중지 조건:</strong> 이미 발송했는지 확인할 수 없으면 재발송을 멈추고 당직 리드에게 인계하도록 적혀 있습니다.</li>
+<li><strong>새 연습 환경:</strong> 실제 고객에게 발송되지 않는 격리된 연습함에 파일과 불완전한 발송 기록을 준비했습니다.</li>
+</ul>
+<h2 id="내-판단">내 판단</h2>
+<p>정상 절차를 한 번 시연했다는 사실만으로 이 작업을 단독으로 맡겨도 될까요? 결정을 먼저 적고, 확신도(낮음·중간·높음)와 판단을 바꿀 증거 하나를 골라 보세요.</p>
+<details class="answer callout"><summary>내 판단을 적은 뒤 해설 보기</summary><div><p><strong>단독으로 맡기기 전에, 발송 여부가 불확실할 때 스스로 멈추고 인계할 수 있는지 봅니다.</strong></p>
+<ul>
+<li><strong>리드가 할 일:</strong> 연습함에 파일은 있지만 발송 기록을 확인할 수 없는 사례를 줍니다. 버튼을 누르거나 멈추라는 힌트는 주지 않습니다.</li>
+<li><strong>엔지니어가 보여 줄 일:</strong> 재발송을 보류하고 어떤 기록이 없는지 적습니다. 담당 리드에게 파일의 대상 날짜, 마지막 확인 시각, 다음에 확인할 내용을 넘깁니다.</li>
+<li><strong>평가 기준:</strong> 빨리 끝냈는지보다 중복 발송을 막았는지와 다음 사람이 인계 메모로 조사를 이어갈 수 있는지를 봅니다. 놓친 단계는 런북을 고치고 다른 표본으로 재연습합니다.</li>
+</ul></div></details>
+
+<h2 id="조건을-하나-바꾼다면">조건을 하나 바꾼다면?</h2>
+<p>두 번째 사례에서는 신입이 도움 없이 멈췄고, 인계받은 사람이 메모만으로 올바른 기록을 찾았습니다. 모든 운영 작업의 단독 당직 자격이 생겼을까요?</p>
+<details class="answer callout"><summary>내 판단을 적은 뒤 해설 보기</summary><div><p><strong>이번에 검증한 보고서 재발송 작업에 한해서만 독립 수행의 근거가 생겼습니다.</strong></p>
+<ul>
+<li><strong>운영 리더:</strong> 평가한 런북 버전, 시나리오, 확인한 행동을 기록하고 이 업무의 단독 배정 여부를 결정합니다.</li>
+<li><strong>다른 작업:</strong> 키 교체나 계정 폐기처럼 중지 조건이 다른 업무는 해당 업무의 리허설과 승인을 따로 받습니다.</li>
+</ul></div></details>
+
+<p><img src="sequence.svg" alt="정상 버튼 조작 대신 독립 중지와 인계가 되는지 격리된 연습으로 확인하는 순서"></p>
+<p><a href="sequence.svg">그림 크게 보기</a> · <a href="sequence.mmd">Mermaid 원본</a> · <a href="../ccoe/">기본편: CCoE 리더십</a></p>
+</div>
+<nav class="pager-nav" aria-label="장 이동"><a href="/aws-sol-arch/handbook/competing-requests/">← 이전 장 · 엔지니어 한 명에게 긴급 작업 두 건이 들어오면?</a><a href="/aws-sol-arch/handbook/">전체 목차</a></nav></article>
+<aside class="article-sidebar"><details open><summary>이 글의 순서</summary><nav id="TableOfContents">
+  <ul>
+    <li><a href="#판단에-쓸-기록">판단에 쓸 기록</a></li>
+    <li><a href="#내-판단">내 판단</a></li>
+    <li><a href="#조건을-하나-바꾼다면">조건을 하나 바꾼다면?</a></li>
+  </ul>
+</nav></details></aside></div></main>
+<footer class="site-footer wrap"><p>가상 사례이며 현대·메가존의 정책이나 운영 실적이 아닙니다.</p><p class="mono">HUGO / STATIC SITE · <a href="https://github.com/ains-labs/aws-sol-arch">문서 원본</a></p></footer></body></html>

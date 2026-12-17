@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>협력사 회선이 늦으면 인터넷 경로를 남겨도 될까? | 클라우드 보안 아키텍트 핸드북</title><link rel="stylesheet" href="/aws-sol-arch/site.css"><link rel="stylesheet" href="/aws-sol-arch/portal.css"></head>
+<body><a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="site-header wrap"><a class="brand" href="/aws-sol-arch/" aria-label="aws-sol-arch 홈"><span class="brand-mark" aria-hidden="true">A/</span><span>aws-sol-arch<span class="brand-sub">DOCUMENTATION PORTAL</span></span></a>
+<nav aria-label="주 메뉴"><a href="/aws-sol-arch/#categories">카테고리</a><a href="/aws-sol-arch/search/">전체 검색</a><a href="/aws-sol-arch/about/">포털 안내</a></nav>
+<nav class="category-nav" aria-label="문서 카테고리"><a href="/aws-sol-arch/topics/landing-zone/">랜딩 존 거버넌스</a><a href="/aws-sol-arch/topics/review/">보안 아키텍처 리뷰</a><a href="/aws-sol-arch/topics/posture/">취약점·컴플라이언스</a><a href="/aws-sol-arch/topics/ccoe/">CCoE 리더십</a></nav></header>
+<main id="main"><div class="article-shell wrap"><article>
+<a class="back-link" href="/aws-sol-arch/topics/review/">← 보안 아키텍처 리뷰 문서 목록</a>
+<header class="article-header"><p class="eyebrow">AWS SOLUTION ARCHITECTURE</p><h1>협력사 회선이 늦으면 인터넷 경로를 남겨도 될까?</h1><p class="article-description">협력사 전용 회선 전환 · 협력사에 전환 완료를 알려도 될까요?</p><p class="small-note"><span class="state">사례 14장</span></p></header>
+<div class="article-content"><p>협력사가 공장 품질 요약을 전용 회선으로 받기로 했습니다. 첫 연결 시험에서 요약 화면이 열렸습니다. 그런데 서비스에는 예전 인터넷 진입점도 남아 있습니다. 이번 출시 승인은 전용 회선으로 들어오는 요청만 대상으로 합니다.</p>
+<h2 id="판단에-쓸-기록">판단에 쓸 기록</h2>
+<ul>
+<li><strong>성공 기록:</strong> 승인된 시험 사용자가 회선 안에서 요약을 읽었습니다. 어느 진입점을 거쳤는지 요청 기록과 아직 맞추지 않았습니다.</li>
+<li><strong>남은 경로:</strong> 예전 진입점은 운영 문서에 남아 있습니다. 실제 접근을 거부하는지 확인한 기록은 없습니다.</li>
+<li><strong>시험 원칙:</strong> 같은 시험 신원과 합성 파일을 사용해 경로만 바꿔 봅니다. 허가받은 두 시험 위치만 사용합니다.</li>
+</ul>
+<h2 id="내-판단">내 판단</h2>
+<p>협력사에 전환 완료를 알려도 될까요? 결정을 먼저 적고, 확신도(낮음·중간·높음)와 판단을 바꿀 증거 하나를 골라 보세요.</p>
+<details class="answer callout"><summary>내 판단을 적은 뒤 해설 보기</summary><div><p><strong>허용된 회선의 성공과 승인 밖 경로의 거부를 모두 확인한 뒤 전환을 승인합니다.</strong></p>
+<ul>
+<li><strong>회선 안에서:</strong> 시험 요청 식별자와 진입점 기록을 맞춰 실제로 전용 회선을 거쳤는지 확인합니다. 화면이 열렸다는 사실만으로 어떤 경로였는지는 모릅니다.</li>
+<li><strong>회선 밖에서:</strong> 승인된 외부 시험 위치에서 같은 신원으로 요청합니다. 예전 경로를 통해 요약을 받을 수 없어야 합니다. 거부 원인도 경로 제한과 일치하는지 확인합니다.</li>
+<li><strong>두 경로 모두 열리면:</strong> 출시를 보류합니다. 네트워크 담당자가 이전 진입점을 정리한 뒤 같은 조건으로 재시험합니다.</li>
+</ul></div></details>
+
+<h2 id="조건을-하나-바꾼다면">조건을 하나 바꾼다면?</h2>
+<p>회선 밖 시험도 거부됐지만, 나중에 보니 그 시험 때만 사용자의 로그인 세션이 만료돼 있었습니다. 거부 기록을 그대로 쓸 수 있을까요?</p>
+<details class="answer callout"><summary>내 판단을 적은 뒤 해설 보기</summary><div><p><strong>경로가 차단됐다는 증거로 쓸 수 없습니다.</strong></p>
+<ul>
+<li><strong>고정할 조건:</strong> 두 시험에서 같은 유효한 신원, 같은 파일과 권한을 사용합니다. 바꿀 것은 요청의 출발 경로뿐입니다.</li>
+<li><strong>판정:</strong> 허용 경로의 성공과 외부 경로의 거부를 각각 그 요청의 기록과 대조한 뒤 전환을 판단합니다.</li>
+</ul></div></details>
+
+<p><img src="sequence.svg" alt="같은 시험 신원을 유지하면서 진입 경로만 바꿔 전용 회선 제한을 확인하는 순서"></p>
+<p><a href="sequence.svg">그림 크게 보기</a> · <a href="sequence.mmd">Mermaid 원본</a> · <a href="../review/">기본편: 보안 아키텍처 리뷰</a></p>
+</div>
+<nav class="pager-nav" aria-label="장 이동"><a href="/aws-sol-arch/handbook/restore-key/">← 이전 장 · 백업 성공 표시만으로 복구 설계를 승인할까?</a><a href="/aws-sol-arch/handbook/weekend-sla/">다음 장 · 금요일 오후에 발견한 취약점, 72시간은 언제 끝날까? →</a><a href="/aws-sol-arch/handbook/">전체 목차</a></nav></article>
+<aside class="article-sidebar"><details open><summary>이 글의 순서</summary><nav id="TableOfContents">
+  <ul>
+    <li><a href="#판단에-쓸-기록">판단에 쓸 기록</a></li>
+    <li><a href="#내-판단">내 판단</a></li>
+    <li><a href="#조건을-하나-바꾼다면">조건을 하나 바꾼다면?</a></li>
+  </ul>
+</nav></details></aside></div></main>
+<footer class="site-footer wrap"><p>가상 사례이며 현대·메가존의 정책이나 운영 실적이 아닙니다.</p><p class="mono">HUGO / STATIC SITE · <a href="https://github.com/ains-labs/aws-sol-arch">문서 원본</a></p></footer></body></html>

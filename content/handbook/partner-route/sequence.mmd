@@ -1,0 +1,11 @@
+sequenceDiagram
+    accTitle: 협력사 전용 회선 전환
+    accDescr: 같은 시험 신원을 유지하면서 진입 경로만 바꿔 전용 회선 제한을 확인하는 순서
+    participant A as 협력사 시험자
+    participant B as 진입점
+    participant C as 리뷰어
+    A->>B: 승인된 회선에서 요약 요청
+    B-->>C: 허용 요청과 경로 기록
+    A->>B: 같은 신원으로 외부 위치에서 시험
+    B-->>C: 외부 요청의 결과와 사유
+    C-->>A: 경로별 결과로 전환 여부 결정

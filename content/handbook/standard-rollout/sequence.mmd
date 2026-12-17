@@ -1,0 +1,11 @@
+sequenceDiagram
+    accTitle: 표준 개정과 전환 기한
+    accDescr: 표준의 발효일을 기준으로 신규 서비스의 출시 검증과 기존 서비스의 전환 기한을 구분하는 순서
+    participant A as CCoE
+    participant B as 신규 서비스
+    participant C as 기존 서비스
+    A->>B: 적용일과 출시 검증 기준 통지
+    B-->>A: 출시 전 검증 결과
+    A->>C: 전환 기한과 증거 요청
+    C-->>A: 책임자와 전환 일정
+    Note over A,C: 기한에는 계획 대신 완료 증거 확인

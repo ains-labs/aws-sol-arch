@@ -1,0 +1,14 @@
+sequenceDiagram
+    accTitle: 구독 이동 전 권한 비교
+    accDescr: 구독을 옮기기 전에 시험용 작업 신원의 허용과 거부 결과를 비교하는 순서
+    participant A as 서비스 팀
+    participant B as 플랫폼 팀
+    participant C as 시험 구독
+    A->>B: 이동 요청과 야간 작업 목록
+    B->>C: 운영 그룹 조건으로 읽기 시험
+    C-->>B: 허용 대상과 거부 대상 결과
+    alt 최소 권한으로 시험 통과
+    B-->>A: 변경 시간과 복귀 조건 합의
+    else 작업 실패 또는 과도한 허용
+    B-->>A: 이동 보류와 권한 재검토
+    end

@@ -1,0 +1,14 @@
+sequenceDiagram
+    accTitle: 소유자 없는 비용 명세
+    accDescr: 재무 담당자가 자원 ID와 인수 기간을 맞춰 본 뒤 미배정 유지 또는 비용 배정을 결정하는 순서
+    participant A as 재무 담당
+    participant B as 플랫폼 팀
+    participant C as 사용 팀
+    A->>B: 미배정 자원 ID와 비용 기간
+    B->>C: 인수자와 기간 확인 요청
+    alt 인수 기록 없음
+    B-->>A: 미배정 유지 및 재확인
+    else 기간과 자원 일치
+    C-->>A: 인수 기록 제시
+    A-->>B: 배정 결과와 태그 정정 요청
+    end

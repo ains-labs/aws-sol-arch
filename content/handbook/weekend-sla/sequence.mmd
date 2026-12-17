@@ -1,0 +1,10 @@
+sequenceDiagram
+    accTitle: 주말을 포함한 수정 기한
+    accDescr: 최초 탐지와 배포 및 검증 시각을 분리해 기한 준수 여부를 판단하는 순서
+    participant A as 탐지 담당
+    participant B as 수정 담당
+    participant C as 검증 담당
+    A->>B: 금요일 18시 최초 탐지와 기한 인계
+    B->>C: 월요일 17시 40분 배포 버전 전달
+    C-->>A: 월요일 18시 10분 해소 확인
+    Note over A,C: 월요일 18시 기한과 검증 시각을 비교

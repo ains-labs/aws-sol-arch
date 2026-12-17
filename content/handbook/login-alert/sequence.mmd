@@ -1,0 +1,11 @@
+sequenceDiagram
+    accTitle: 이상 로그인과 패치 분리
+    accDescr: 한 서버에서 온 두 경보를 연결하되 로그인 조사와 패치 검증을 별도로 처리하는 순서
+    participant A as 보안 당직
+    participant B as 운영팀
+    participant C as 서비스 소유자
+    A->>B: 패키지 발견을 수정 흐름으로 인계
+    A->>C: 로그인 시각과 승인 작업 대조 요청
+    C-->>A: 작업 승인 기록
+    B-->>A: 별도의 배포 및 재검증 결과
+    Note over A: 같은 서버라도 두 근거로 각각 판정

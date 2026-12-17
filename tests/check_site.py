@@ -5,9 +5,13 @@ import re
 
 root = Path(__file__).resolve().parents[1]
 site = root / 'docs'
-pairs = {'landing-zone': 'training-server', 'review': 'summary-file',
-         'posture': 'four-servers', 'ccoe': 'shift-handover'}
-chapters = (*pairs, *pairs.values())
+topics = {
+    'landing-zone': ('training-server', 'owner-tag', 'subscription-move', 'log-gap'),
+    'review': ('summary-file', 'nightly-secret', 'restore-key', 'partner-route'),
+    'posture': ('four-servers', 'weekend-sla', 'login-alert', 'audit-period'),
+    'ccoe': ('shift-handover', 'standard-rollout', 'competing-requests', 'oncall-rehearsal'),
+}
+chapters = [slug for topic, cases in topics.items() for slug in (topic, *cases)]
 assert (site / 'index.html').exists(), 'build the portal first'
 index = (site / 'handbook/index.html').read_text()
 assert '/aws-sol-arch/handbook/' in (site / 'index.html').read_text()
@@ -25,11 +29,12 @@ home = (site / 'index.html').read_text()
 for cls in ('category-nav', 'hero wrap', 'stack-map', 'journal wrap', 'entry-body', 'entry-arrow'):
     assert f'class="{cls}"' in home, f'missing portal element: {cls}'
 search = (site / 'search/index.html').read_text()
-for topic_slug, easy_slug in pairs.items():
+for topic_slug, cases in topics.items():
     topic = f'topics/{topic_slug}/'
     assert f'/aws-sol-arch/{topic}' in home, topic_slug
     listing = (site / topic / 'index.html').read_text()
-    for slug in (topic_slug, easy_slug):
+    assert listing.count('class="entry-body"') == len(cases) + 1, topic_slug
+    for slug in (topic_slug, *cases):
         chapter = f'/aws-sol-arch/handbook/{slug}/'
         assert chapter in listing and chapter in search, slug
         page = (site / 'handbook' / slug / 'index.html').read_text()

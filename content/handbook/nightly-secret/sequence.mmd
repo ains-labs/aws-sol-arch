@@ -1,0 +1,14 @@
+sequenceDiagram
+    accTitle: 야간 배치의 비밀번호 교체
+    accDescr: 정기 교체 때는 두 사용처를 확인하고 노출 신고가 있으면 사고 대응으로 전환하는 순서
+    participant A as 서비스 담당
+    participant B as 배치 담당
+    participant C as 보안 당직
+    A->>B: 배치에서 새 값 시험 요청
+    B-->>A: 사용한 버전과 결과
+    alt 정상 교체이고 양쪽 모두 성공
+    A->>A: 이전 값 폐기 후 재확인
+    else 노출 신고 접수
+    A->>C: 기록 보존 및 즉시 대응 요청
+    C-->>B: 차단과 서비스 복구 조율
+    end

@@ -1,0 +1,11 @@
+sequenceDiagram
+    accTitle: 복구 계정의 암호화 키
+    accDescr: 복구 담당자가 독립된 키로 복원하고 리뷰어가 날짜와 내용 및 시간을 확인하는 순서
+    participant A as 리뷰어
+    participant B as 복구 담당
+    participant C as 복구 보관처
+    A->>B: 전날 표본과 두 시간 목표 전달
+    B->>C: 복구 신원으로 복호화 및 복원
+    C-->>B: 복원한 파일과 버전
+    B->>A: 날짜와 내용 및 소요 시간
+    A-->>B: 세 조건을 기준으로 승인 또는 재시험
