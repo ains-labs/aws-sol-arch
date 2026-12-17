@@ -1,17 +1,24 @@
 sequenceDiagram
-    accTitle: 계정 발급과 인계
-    accDescr: 워크로드 팀이 계정을 요청하면 플랫폼 팀이 기준을 적용하고 보안 운영팀이 로그 도착을 확인한 뒤 계정을 인계한다.
-    participant W as 워크로드 팀
-    participant P as 플랫폼 팀
+    accTitle: 계정 발급 뒤 권한과 로그 전달을 확인하는 순서
+    accDescr: 개발·운영 역할이 같은 합성 객체를 읽는 결과를 비교한다. 운영 계정의 시험 호출은 조직 추적을 거쳐 로그 보관 계정의 S3에 기록된다. 보안 담당자는 보관처에서 이벤트를 대조하고 인계하거나 보류한다.
+    participant P as 플랫폼·보안 팀
     participant F as Account Factory
-    participant S as 보안 운영팀
-    W->>P: 소유자·데이터 등급·환경 제출
-    P->>F: 기준선이 활성화된 등록 OU 선택
-    F-->>P: 계정 발급 결과
-    P->>S: 권한·망 경계·로그 검증 요청
-    alt 로그 도착과 접근 경계 확인
-        S-->>P: 증거와 인계 승인
-        P-->>W: 제한된 운영 권한 인계
-    else 수집 또는 통제 누락
-        S-->>P: 인계 보류 및 재검사
+    participant Dev as 개발 계정
+    participant Prod as 운영 계정
+    participant CT as CloudTrail 조직 추적
+    participant S as 보관 계정 S3
+    P->>F: 비운영·운영 OU에 각각 계정 발급 요청
+    F-->>P: 두 계정 ID
+    Dev->>Prod: 개발 역할로 운영 S3 시험 객체 읽기
+    Prod-->>Dev: 읽기 거부 기대
+    Prod->>Prod: 운영 배치 역할로 같은 객체 읽기 성공 기대
+    P->>Prod: 시험 역할로 EC2 시험 리소스에 태그 추가
+    Prod-->>CT: 기록 대상 관리 이벤트 CreateTags
+    CT->>S: 조직 경로에 로그 파일 쓰기
+    P->>S: 보관 역할로 계정·대상·시험 시각 대조
+    alt 일치하는 이벤트 확인
+        S-->>P: eventID · 원본 위치
+        Note over P: 다른 필수 시험도 통과한 뒤 인계
+    else 미도착 또는 불일치
+        Note over P: 인계 보류 · 전달 경로 점검
     end

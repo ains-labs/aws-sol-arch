@@ -39,6 +39,14 @@ description: "다섯 참조 설계로 새 워크로드와 중대 변경을 검�
 | 로깅: 행위자·대상·결과 연결 | CloudTrail / Cloud Audit Logs / Azure Activity Log와 리소스 로그 | 관리 이벤트와 데이터 읽기 로그는 다르다. 대상 서비스의 데이터 접근 기록을 켠 뒤 요약 읽기 1건을 보관처까지 추적 |
 | 비밀: 코드 밖에서 회전 | Secrets Manager / Secret Manager / Key Vault의 비밀 | 앱의 런타임 신원만 조회. 새 값 적용 후 이전 값 폐기, 실패 시 안전한 복구 확인. 원문 비밀은 증거에 남기지 않음 |
 
+### 요약 파일 한 번 읽기: 어느 단계에서 무엇을 확인할까?
+
+리뷰어는 실제 고객 파일 대신 같은 분류와 권한을 적용한 시험 객체 두 개를 준비합니다. `summary/test.csv`에는 불량률을, `raw/test.csv`에는 가상의 원본 행을 넣습니다. 두 파일 모두 존재해야 ‘파일 없음’을 ‘접근 차단’으로 오해하지 않습니다.
+
+1. **S3가 읽기 요청을 받습니다.** 이 설계에서 협력사는 전용 읽기 역할을 사용합니다. 역할에 `s3:GetObject`를 주되 대상은 `summary/` 아래 객체로 제한합니다. 같은 역할로 요약을 읽으면 시험 데이터가 돌아오고, 원본을 읽으면 권한 거부가 나와야 합니다. 다른 버킷 정책에서 원본 접근을 별도로 열어 주지 않았는지도 봅니다.[23]
+2. **암호화된 요약에는 키 권한도 필요합니다.** 고객 관리형 KMS 키로 S3 객체를 암호화했다면 요약 읽기에는 `kms:Decrypt`도 필요합니다. 허용된 요약까지 실패하면 S3 객체 읽기 권한과 해당 키 사용 권한을 따로 대조합니다. 원인을 모른 채 원본 경로나 모든 키를 열어 주지 않습니다.[31]
+3. **리뷰어가 전달된 로그를 대조합니다.** 추적에 시험 버킷의 S3 읽기 데이터 이벤트를 포함하고, 보관처에서 요약 읽기 이벤트의 역할·객체·시각을 원래 요청과 맞춥니다. 관리 이벤트만 켜져 있으면 요약 다운로드에 성공해도 `GetObject`는 기록되지 않습니다.[27][29]
+
 ## 승인, 조건부 승인, 반려
 
 ![기술 리뷰어가 보완 통제와 잔여 위험을 검토하고 위임된 위험 소유자가 예외 수용 여부를 결정하는 순서](sequence.svg)
@@ -76,3 +84,7 @@ description: "다섯 참조 설계로 새 워크로드와 중대 변경을 검�
 [5] https://docs.aws.amazon.com/wellarchitected/latest/framework/security.html — Security - AWS Well-Architected Framework
 [6] https://docs.cloud.google.com/architecture/framework/security — Well-Architected Framework: Security, privacy, and compliance pillar | Cloud Architecture Center | Google Cloud Documentation
 [7] https://learn.microsoft.com/en-us/azure/well-architected/security — Security quick links - Microsoft Azure Well-Architected Framework | Microsoft Learn
+[23] https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic-cross-account.html — Cross-account policy evaluation logic - AWS Identity and Access Management
+[27] https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html — Logging data events - AWS CloudTrail
+[29] https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-record-contents.html — CloudTrail record contents for management, data, and network activity events - AWS CloudTrail
+[31] https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html — Using server-side encryption with AWS KMS keys (SSE-KMS) - Amazon Simple Storage Service

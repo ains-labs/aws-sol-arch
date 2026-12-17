@@ -55,6 +55,14 @@ description: "관측 범위, 수정 기한, 재검사와 감사 증거를 연결
 - **교체한 뒤:** 구버전이 모두 내려갔는지 확인합니다. 실제 실행 중인 이미지의 식별자와 재검사 대상이 같고, 검사가 성공했으며, F-07이 해소됐다는 결과가 있어야 닫습니다.
 - **자산을 폐기했다면:** ‘재검사에서 발견 없음’이라고 쓰지 않습니다. 폐기 승인, 자산 대장에서 빠진 기록, 다시 배포되지 않도록 한 근거를 붙입니다. 같은 문제가 다시 생기면 원래 기록과 연결해 원인을 추적합니다.
 
+### F-07을 닫을 때 대조할 기록 세 개
+
+품질 배치가 ECR 저장소에서 단일 아키텍처 이미지를 가져와 ECS에서 실행하는 경우를 보겠습니다. 아래의 A·B는 설명용 이미지 식별자입니다. 실무에서는 `latest` 같은 태그가 아니라 이미지 내용을 식별하는 **전체 다이제스트**를 비교합니다.[34][35]
+
+1. **검사 기록:** Inspector의 원본 발견에서 계정·리전·저장소·`imageHash`와 취약한 패키지를 읽습니다. Security Hub에 전달된 같은 발견은 별도 취약점으로 더하지 않습니다.[35][36]
+2. **실행 기록:** 운영팀은 이 배치를 실행 중인 ECS 태스크들의 컨테이너 `imageDigest`를 확인합니다. 수정 이미지 B가 저장소에 있어도 실행 목록이 ‘B, B, A’라면 기존 이미지 A를 쓰는 태스크가 하나 남아 있습니다.[34]
+3. **종결 기록:** 운영 범위에 A가 남지 않고 재배포 설정도 B를 가리키는지 봅니다. 같은 저장소의 B를 성공적으로 검사해 해당 패키지 문제가 해소됐다는 결과를 배포 기록에 붙입니다. B의 검사 기록이 없다면 티켓은 **배포 완료·검증 대기**입니다. 저장소에 남아 있는 A의 원본 발견은 운영 배포 티켓과 구분해 추적합니다.
+
 ## 규정의 문장을 증거로 바꾸기
 
 고객이 승인한 프레임워크의 이름, 버전, 적용 범위를 먼저 확인합니다. 아래 표는 NIST SP 800-53 Rev. 5로 작성한 교육용 예시이며, 고객이 이 기준을 채택했다는 뜻은 아닙니다.[14] 각 조항과 운영 통제의 연결이 맞는지는 통제 소유자와 감사 담당자가 함께 검토합니다. 규칙 하나를 통과해도 조항 전체를 충족했다고 단정할 수는 없습니다.
@@ -92,3 +100,6 @@ description: "관측 범위, 수정 기한, 재검사와 감사 증거를 연결
 [12] https://docs.cloud.google.com/security-command-center/docs/security-command-center-overview — Security Command Center overview | Google Cloud Documentation
 [13] https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-cloud-introduction — Microsoft Defender for Cloud Overview - Microsoft Defender for Cloud | Microsoft Learn
 [14] https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final — SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations | CSRC
+[34] https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_Container.html — Container - Amazon Elastic Container Service
+[35] https://docs.aws.amazon.com/inspector/v2/APIReference/API_AwsEcrContainerImageDetails.html — AwsEcrContainerImageDetails - Inspector
+[36] https://docs.aws.amazon.com/inspector/latest/user/securityhub-integration.html — Amazon Inspector integration with AWS Security Hub CSPM - Amazon Inspector
